@@ -1,0 +1,12 @@
+seed: 42
+gap_lengths: [30, 90, 180]
+
+# Every gap, and the readings on both sides of it, stays inside one period.
+periods:
+  train: ["2017-01-01", "2022-12-31"]
+  validate: ["2023-01-01", "2023-12-31"]
+  test: ["2024-01-01", "2025-08-31"]
+
+min_truth_share: 0.8      # Observed share of a gap's days needed to score it.
+train_gap_step_days: 30   # Training gaps may overlap. Validation and test gaps do not.
+train_day_step: 3         # Training keeps every third day, because neighbours are near copies.

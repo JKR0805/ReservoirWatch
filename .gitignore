@@ -10,3 +10,6 @@ GROWL_Timeseries.zip
 # Earth Engine exports and map images, recreated by the scripts
 data/reservoirwatch_*/
 data/*_maps/
+
+# Built by scripts/make_features.py
+data/features/

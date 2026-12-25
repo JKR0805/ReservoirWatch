@@ -186,11 +186,23 @@ These cover about 600 gauges with a looser filter than the cohort and use overla
 * A model limited to pre-gap data would be easy to beat, so every model gets both sides.
 * Little error is left to remove at 30 days. The headline results are 90 and 180 days, and 30 days is reported as a secondary case.
 
+On the 20 pilot reservoirs in 2023, linear interpolation did better than B0c: 0.24 against 0.35 σ at 90 days, and 0.46 against 0.52 at 180. The reference method will be chosen on all 60, so it may turn out to be linear interpolation.
+
 ### Gap masking
 1. Mask contiguous 30-, 90- and 180-day blocks. Use the same gap lengths in training and testing.
 2. Test gaps do not overlap within a gap length. Start dates are fixed by a random seed and shared by all methods.
 3. Recompute every feature after masking, so nothing inside the gap can leak through a lag or rolling window.
 4. Score only on days with quality flag 0.
+5. For a training gap, leave the gap's own years out of everything learned from that reservoir: mean, standard deviation, seasonal curves and the link between water area and level. Gaps from 2023 on use all of 2017–2022.
+6. Readings after a gap are used only up to the end of its period, so validation never reads 2024 gauge data.
+
+### Features
+`src/features/build_features.py` holds the exact lists. Choices made before any model was trained:
+* **Change within the gap:** water area is also given as its anomaly minus the straight line between the gap's edges. That mirrors how B0c treats the level.
+* **Link to level:** M3 and M4 get each sensor's correlation with the level, and the level change its water area implies, fitted on the reservoir's own training years. M2 gets the same for 90-day rain, so the comparison stays fair.
+* **Sensors:** optical and radar stay in separate columns, because radar is unreliable at some lakes. Radar passes in freezing weather are dropped.
+* **No identifiers:** models never see the reservoir ID, name or coordinates.
+
 
 ### Validation splits
 * **Temporal:** train on 2017–2022, validate on 2023, test on January 2024 to August 2025. Each gap, including the readings on both sides, must sit inside one period.
@@ -223,7 +235,7 @@ ReservoirWatch/
 ├── PLAN.md                      # This plan
 ├── pyproject.toml               # Dependencies
 ├── configs/
-│   └── experiment.yaml          # Cohort, gap lengths, seed, hyperparameters
+│   └── experiment.yaml          # Periods, gap lengths, seed; hyperparameters to come
 ├── scripts/
 │   ├── audit_growl.py           # DONE: GROWL coverage and baseline check
 │   ├── report_growl_audit.py    # DONE: summary of the audit
@@ -231,17 +243,20 @@ ReservoirWatch/
 │   ├── select_cohort.py         # DONE: full cohort selection and polygon maps
 │   ├── export_pilot.py          # DONE: pilot and cohort exports
 │   ├── check_pilot.py           # DONE: go/no-go check
+│   ├── make_features.py         # DONE: builds training and validation features
 │   └── gee_cost_check.py        # DONE: Earth Engine cost benchmark
 ├── src/
+│   ├── config.py                # DONE: reads experiment.yaml
 │   ├── data/
-│   │   ├── growl_loader.py      # Load, filter to flag 0, normalize
+│   │   ├── growl_loader.py      # DONE: load levels, flag 0 only
+│   │   ├── satellite.py         # DONE: load exported water area and climate
 │   │   ├── gee_extract.py       # DONE: Sentinel-1/2 and climate extraction, radar cleanup
 │   │   └── swot_fetch.py        # Stretch
 │   ├── features/
-│   │   ├── masking.py           # Gap generator
-│   │   └── build_features.py    # Features computed after masking
+│   │   ├── masking.py           # DONE: gap generator and basin folds
+│   │   └── build_features.py    # DONE: features computed after masking
 │   ├── models/
-│   │   ├── baselines.py         # B0a-B0c
+│   │   ├── baselines.py         # DONE: B0a-B0c
 │   │   └── train_ablation.py    # M1-M4 on both splits
 │   └── evaluation/
 │       ├── metrics.py           # Errors, skill score, clustered bootstrap
@@ -254,7 +269,7 @@ ReservoirWatch/
 └── tests/
     ├── test_gee_extract.py      # DONE: radar cleanup tests
     ├── test_select_cohort.py    # DONE: cohort selection tests
-    └── test_leakage.py          # Leakage tests
+    └── test_leakage.py          # DONE: leakage tests
 ```
 
 Raw data, including the 300 MB GROWL archive, stays out of version control.
@@ -280,11 +295,12 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 
 ### Week 2: Full extraction and features
 * [ ] Extract data for the 40 added reservoirs with `export_pilot.py cohort`.
-* [ ] Build `masking.py`, `build_features.py` and `baselines.py`. Leave out frozen-season radar passes.
-* [ ] Write leakage tests:
+* [x] Build `masking.py`, `build_features.py` and `baselines.py`. Leave out frozen-season radar passes.
+* [x] Write leakage tests:
   * Changing gauge values inside a gap changes no feature.
-  * Normalization and seasonal curves use training years only.
+  * Normalization and seasonal curves use training years only, without a training gap's own years.
   * No basin appears in both train and test folds.
+* [ ] Run `make_features.py` on all 60 reservoirs. So far it has run on the 20 pilot ones.
 
 ### Week 3: Ablation
 * [ ] Tune on 2023, then fix the reference method and all settings.

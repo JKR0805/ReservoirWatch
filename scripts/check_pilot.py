@@ -16,7 +16,6 @@ seasonal baseline (B0c) on 90-day gaps in 2023, and how radar behaves in freezin
 """
 
 import sys
-import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
@@ -27,41 +26,23 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from audit_growl import seasonal_curve  # noqa: E402
-from src.data.gee_extract import MIN_CLEAR, clean_radar, unreliable_orbits  # noqa: E402
+from src.data.gee_extract import unreliable_orbits  # noqa: E402
+from src.data.growl_loader import LAST_DAY, load_level  # noqa: E402
+from src.data.satellite import frozen_days, load_export, optical_area, radar_area  # noqa: E402
+from src.models.baselines import seasonal_curve  # noqa: E402
 
-EXPORTS = ROOT / "data" / "reservoirwatch_pilot"
-PERIODS = (2017, 2020, 2023)
 TRAIN = slice("2017-01-01", "2022-12-31")
-LAST_DAY = "2023-12-31"
 MIN_R = 0.3
 MIN_SHARE = 0.6
 MIN_DAYS = 30
 GAP = 90
 MIN_TRUTH = 0.8
-FREEZING_K = 273.15
 ONE_DAY = pd.Timedelta(days=1)
-
-
-def load_level(zip_path, res_id):
-    with zipfile.ZipFile(zip_path) as archive, archive.open(f"{res_id}.csv") as handle:
-        frame = pd.read_csv(handle, low_memory=False)
-    frame["Date"] = pd.to_datetime(frame["Date"], errors="coerce")
-    frame = frame.dropna(subset=["Date"]).drop_duplicates("Date").set_index("Date").sort_index()
-    level = pd.to_numeric(frame["Level"], errors="coerce")
-    observed = level.where(pd.to_numeric(frame["Flag_Level"], errors="coerce") == 0)
-    return observed.reindex(pd.date_range("2017-01-01", LAST_DAY))
-
-
-def load_export(source, res_id):
-    parts = [pd.read_csv(EXPORTS / f"{source}_{res_id}_{year}.csv") for year in PERIODS]
-    table = pd.concat(parts, ignore_index=True)
-    return table.assign(date=pd.to_datetime(table["date"]))
 
 
 def remove_season(dates, values):
     """Residual from a yearly plus half-yearly cycle."""
-    angle = 2 * np.pi * dates.dayofyear.to_numpy() / 365.25
+    angle = 2 * np.pi * dates.day_of_year.to_numpy() / 365.25
     terms = [np.ones(len(dates))]
     terms += [f(k * angle) for k in (1, 2) for f in (np.sin, np.cos)]
     design = np.column_stack(terms)
@@ -88,7 +69,7 @@ def gap_residual(z, start, skip_years=()):
     train = z[TRAIN].dropna()
     season = seasonal_curve(train[~train.index.year.isin(skip_years)])
     days = pd.date_range(start - ONE_DAY, periods=GAP + 2)
-    anomaly = z.reindex(days).to_numpy() - season[days.dayofyear].to_numpy()
+    anomaly = z.reindex(days).to_numpy() - season[days.day_of_year].to_numpy()
     return (anomaly - np.linspace(anomaly[0], anomaly[-1], GAP + 2))[1:-1]
 
 
@@ -125,21 +106,15 @@ def baseline_gain(level, area):
 
 
 def check_reservoir(res_id, zip_path):
-    level = load_level(zip_path, res_id)
+    level = load_level(res_id, zip_path)
     radar_raw = load_export("sentinel1", res_id).sort_values("date")
     optical_raw = load_export("sentinel2", res_id)
-    clear = optical_raw[optical_raw["clear_fraction"] > MIN_CLEAR]
-    optical = (clear.groupby("date")["water_m2"].mean() / 1e6)[:LAST_DAY]
+    optical = optical_area(optical_raw)[:LAST_DAY]
+    radar = radar_area(radar_raw, optical_raw)[:LAST_DAY]
+    unchecked = radar_area(radar_raw)[:LAST_DAY]
 
-    def radar_series(table):
-        return table.groupby("date")["water_km2"].mean()[:LAST_DAY]
-
-    radar = radar_series(clean_radar(radar_raw, optical_raw))
-    unchecked = radar_series(clean_radar(radar_raw))
-
-    climate = pd.read_csv(EXPORTS / f"climate_{res_id}_2017.csv", parse_dates=["date"])
-    temperature = climate.set_index("date")["temperature_2m"].dropna().sort_index()
-    frozen = temperature.rolling("30D").mean() < FREEZING_K
+    climate = load_export("climate", res_id).set_index("date").sort_index()
+    frozen = frozen_days(climate["temperature_2m"])
 
     row = {
         "res_id": res_id,

@@ -15,9 +15,14 @@ import sys
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.models.baselines import seasonal_curve  # noqa: E402
 
 DAYS = pd.date_range("2017-01-01", "2025-12-31")
 TRAIN = slice("2017-01-01", "2022-12-31")
@@ -28,14 +33,6 @@ MIN_COVERAGE = 0.8
 MIN_TEST_DAYS = 365
 MIN_STD_M = 0.05
 ONE_DAY = pd.Timedelta(days=1)
-
-
-def seasonal_curve(train):
-    """Mean for each day of year, smoothed over 15 days and wrapped at year end."""
-    curve = train.groupby(train.index.dayofyear).mean().reindex(range(1, 367))
-    curve = curve.interpolate(limit_direction="both")
-    wrapped = pd.concat([curve] * 3).rolling(15, center=True).mean()
-    return pd.Series(wrapped.to_numpy()[366:732], index=range(1, 367))
 
 
 def baseline_errors(level):
@@ -59,9 +56,9 @@ def baseline_errors(level):
             if np.isnan(z0) or np.isnan(z1) or truth.notna().mean() < MIN_COVERAGE:
                 continue
             weight = np.arange(1, length + 1) / (length + 1)
-            seasonal = season[truth.index.dayofyear].to_numpy()
-            offset0 = z0 - season[before.dayofyear]
-            offset1 = z1 - season[after.dayofyear]
+            seasonal = season[truth.index.day_of_year].to_numpy()
+            offset0 = z0 - season[before.day_of_year]
+            offset1 = z1 - season[after.day_of_year]
             predictions = {
                 "persistence": np.full(length, z0),
                 "linear": z0 + (z1 - z0) * weight,

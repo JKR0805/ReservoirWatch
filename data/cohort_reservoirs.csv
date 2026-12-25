@@ -1,0 +1,61 @@
+res_id,name,country,hylak_id,gdw_id,lon,lat,area_km2,climate,purpose,gauge_std_m,gauge_to_polygon_m,size,basin,in_pilot
+474,"Ing. Rodolfo Félix Valdés, Son.",Mexico,9580,1041,-110.725556,29.2125,22.16,dry,Flood control,2.28,0.0,large,7719,True
+3591,YELERU RESERVOIR,India,15697,21959,82.09538,17.30794,39.55,tropical,Other or unknown,4.58,52.0,large,4533,True
+4006,Corin Res. at Dam,Australia,184836,5485,148.83744444,-35.53644444,2.5,temperate,Water supply,11.82,42.0,small,5642,True
+4087,LOSTOCK DAM,Australia,184386,5441,151.4569,-32.3292,1.87,temperate,Irrigation,1.34,104.0,small,5639,True
+3993,Lake Jindabyne RL,Australia,16630,2098,148.60624722,-36.34611111,24.13,temperate,Hydroelectricity,3.03,155.0,large,5639,True
+877,"José López Portillo, N.L.",Mexico,9666,1071,-99.399722,24.9375,17.02,dry,Water supply,5.43,51.0,medium,7531,True
+510,"Ing. Guillermo Blake Águilar, Sin.",Mexico,9647,7459,-108.3275,26.103611,16.66,tropical,Other or unknown,5.25,0.0,medium,7715,True
+596,DILLON RESERVOIR,USA,9206,783,-106.05487,39.61614,12.31,cold,Recreation,2.4,0.0,medium,7728,True
+1489,"SYLVAN LAKE AT ROME CITY, IN",USA,111733,7839,-85.37717646401306,41.49815494318253,2.28,cold,Recreation,0.09,209.0,small,7258,True
+1063,Bardwell,USA,9482,1002,-96.64720917,32.25014877,11.8,temperate,Water supply,0.95,94.0,medium,7514,True
+1402,"LAKE MENDOTA AT MADISON, WI",USA,9086,706,-89.37023591152733,43.09499361007139,41.12,cold,Other or unknown,0.24,37.0,large,7428,True
+793,Greenbelt,USA,113005,3106,-100.8948669,35.00060654,3.74,dry,Recreation,1.12,64.0,small,7422,True
+257,Pine Flat Dam,USA,9297,855,-119.325,36.833,15.41,temperate,Flood control,17.85,13.0,medium,7744,True
+468,STRAWBERRY RESERVOIR (EXPANDED),USA,9194,772,-111.02659,40.13564,61.13,cold,Irrigation,1.28,187.0,large,7729,True
+1115,GibbonsCreek,USA,113854,3299,-96.065406,30.609414,8.85,temperate,Hydroelectricity,0.3,49.0,medium,7516,True
+525,RIDGWAY RESERVOIR,USA,112503,7907,-107.75914,38.23636,3.7,cold,Other or unknown,2.97,34.0,small,7728,True
+1276,"Ángel Albino Corzo, Chis.",Mexico,9784,1095,-93.458611,17.446111,19.05,tropical,Hydroelectricity,0.35,22.0,large,7536,True
+667,"Francisco Villa, Dgo.",Mexico,114813,3340,-103.960833,24.001667,3.97,dry,Irrigation,1.49,26.0,small,7715,True
+1300,"Manuel Moreno Torres, Chis.",Mexico,9790,1096,-93.100556,16.941667,10.85,tropical,Hydroelectricity,0.83,35.0,medium,7536,True
+296,Lake Isabella,USA,9345,895,-118.473,35.646,23.79,dry,Flood control,5.0,150.0,large,7744,True
+3803,Myponga Reservoir (SA Water),Australia,184829,5483,138.43523971145,-35.397044557273,1.34,temperate,Water supply,0.92,0.0,small,5651,False
+3909,Malmsbury Reservoir,Australia,184918,5506,144.370136,-37.210576,2.1,temperate,Irrigation,2.45,0.0,small,5642,False
+3923,DEVILBEND RESERVOIR,Australia,185000,5522,145.1059,-38.2885,1.8,temperate,Water supply,0.32,0.0,small,5639,False
+802,"El Gallo, Gro.",Mexico,9757,1092,-100.671111,18.703056,18.2,tropical,Irrigation,2.6,18.0,large,7712,False
+675,"Manuel M. Dieguez, Jal.",Mexico,115199,8138,-103.705556,20.908889,6.86,tropical,Other or unknown,6.57,113.0,medium,7714,False
+871,"Ing. Fernando Hiriart Balderrama, Hgo.",Mexico,9722,1081,-99.501111,20.663333,22.5,dry,Hydroelectricity,6.03,0.0,large,7532,False
+509,"Luis Donaldo Colosio, Sin.",Mexico,9642,1062,-108.367778,26.844722,42.38,tropical,Hydroelectricity,16.68,0.0,large,7716,False
+657,"Ramón Corona Madrigal General, Jal.",Mexico,115288,3359,-104.370278,19.976111,5.04,tropical,Irrigation,6.12,142.0,medium,7713,False
+382,"El Carrizo, B.C.",Mexico,113626,3243,-116.696944,32.479444,1.83,dry,Water supply,2.69,23.0,small,7741,False
+541,"Abraham González, Chih.",Mexico,114374,8014,-107.482778,28.481667,4.71,dry,Other or unknown,3.52,76.0,medium,7718,False
+965,"Tenango, Pue.",Mexico,115260,3357,-97.983333,20.199444,2.05,temperate,Hydroelectricity,4.1,42.0,small,7533,False
+1164,"Presidente Benito Juárez, Oax.",Mexico,9794,1097,-95.397778,16.445556,42.94,dry,Irrigation,4.72,0.0,large,7711,False
+839,"Rodrigo Gómez, N.L.",Mexico,114669,3337,-100.128056,25.428056,3.64,temperate,Irrigation,3.36,106.0,small,7521,False
+842,"Ing. Carlos Ramírez Ulloa, Gro.",Mexico,9777,1094,-99.995556,17.947778,29.13,tropical,Hydroelectricity,4.02,25.0,large,7712,False
+1703,Lake Hopatcong at Landing NJ,USA,111938,2658,-74.66416637167237,40.91750025967432,9.16,cold,Flood control,0.33,22.0,medium,7315,False
+440,PINEVIEW RESERVOIR,USA,111822,2611,-111.84254,41.25419,9.68,cold,Flood control,3.54,102.0,medium,7738,False
+1217,"Smithville Reservoir near Smithville, MO",USA,9219,796,-94.5574094364449,39.39722012613317,24.66,cold,Flood control,0.5,180.0,large,7429,False
+202,Prosser Reservoir,USA,112313,2820,-120.1367,39.3794,1.29,cold,Flood control,3.98,209.0,small,7735,False
+972,CorpusChristi,USA,9615,1053,-97.87110901,28.03834724,59.14,temperate,Recreation,0.74,81.0,large,7519,False
+1214,Cherokee,USA,113641,3247,-94.6685638,32.369194,9.98,temperate,Recreation,0.24,19.0,medium,7512,False
+762,Meredith,USA,9343,893,-101.5512848,35.71059799,34.96,dry,Recreation,1.17,58.0,large,7424,False
+531,LEMON RESERVOIR,USA,112664,2981,-107.66269,37.39538,2.26,cold,Other or unknown,6.22,0.0,small,7726,False
+125,"DIABLO RESERVOIR NEAR NEWHALEM, WA",USA,102931,2175,-121.1335550030925,48.71521304341624,2.56,cold,Hydroelectricity,0.38,235.0,small,7831,False
+377,PRIEST LAKE AT OUTLET NR COOLIN ID,USA,8306,7439,-116.88694426077797,48.50749940139266,92.86,cold,Other or unknown,0.46,46.0,large,7826,False
+417,Lake Havasu,USA,9392,935,-114.1385,34.2964,60.79,dry,Water supply,0.22,108.0,large,7723,False
+28,Lake Sonoma,USA,112435,2888,-123.01,38.723,8.79,temperate,Flood control,7.01,186.0,medium,7745,False
+1399,"LAKE GOGEBIC NEAR BERGLAND, MI",USA,8645,546,-89.54808410488626,46.58850539183853,52.64,cold,Other or unknown,0.21,99.0,large,7259,False
+1547,"NORTH SALUDA RESERVOIR NEAR TIGERVILLE, SC",USA,112985,3096,-82.40861097101389,35.141666845105455,3.88,temperate,Water supply,0.77,58.0,small,7324,False
+1385,"ROSS BARNETT RESERVOIR NR JACKSON, MS",USA,9475,997,-90.06500110247195,32.39777383156383,89.1,temperate,Recreation,0.2,45.0,large,7410,False
+1451,"LAKE TUSCALOOSA NEAR TUSCALOOSA, ALABAMA",USA,9436,965,-87.5061203001789,33.267454787889505,18.05,temperate,Water supply,0.2,1.0,medium,7328,False
+98,Lake Del Valle,USA,112621,2968,-121.745,37.614,2.55,temperate,Irrigation,2.45,0.0,small,7743,False
+1401,"REELFOOT LAKE NR TIPTONVILLE, TN",USA,9314,868,-89.40625769789845,36.35318608758749,27.31,temperate,Recreation,0.22,89.0,large,7425,False
+31,Lake Pillsbury,USA,112302,2814,-122.9583,39.4083,7.45,temperate,Water supply,2.86,175.0,medium,7746,False
+341,Lake Silverwood,USA,113165,7957,-117.318,34.304,3.5,temperate,Other or unknown,0.97,63.0,small,7732,False
+37,Trinity Lake,USA,9172,757,-122.762,40.801,56.28,temperate,Irrigation,15.46,75.0,large,7748,False
+632,"Villa Hidalgo, Dgo.",Mexico,114591,8022,-104.928889,26.2425,1.87,dry,Other or unknown,1.48,60.0,small,7522,False
+688,"Solidaridad, Jal.",Mexico,115376,3373,-103.396667,18.967222,6.43,dry,Irrigation,7.05,0.0,medium,7713,False
+1186,"Lk Houston nr Sheldon, TX",USA,9540,1034,-95.14153355956756,29.91655093341173,37.3,temperate,Irrigation,0.16,0.0,large,7515,False
+791,ColoradoCity,USA,113652,3251,-100.919838,32.344841,3.33,dry,Recreation,1.17,89.0,small,7518,False
+1328,"Long Branch Reservoir near Macon, MO",USA,112223,2785,-92.5180534102081,39.75333195884284,8.15,cold,Flood control,0.7,2.0,medium,7429,False

@@ -1,0 +1,21 @@
+res_id,name,country,hylak_id,gdw_id,lon,lat,area_km2,climate,purpose,gauge_std_m,gauge_to_polygon_m,size
+474,"Ing. Rodolfo Félix Valdés, Son.",Mexico,9580,1041,-110.725556,29.2125,22.16,dry,Flood control,2.28,0.0,large
+3591,YELERU RESERVOIR,India,15697,21959,82.09538,17.30794,39.55,tropical,Other or unknown,4.58,52.0,large
+4006,Corin Res. at Dam,Australia,184836,5485,148.83744444,-35.53644444,2.5,temperate,Water supply,11.82,42.0,small
+4087,LOSTOCK DAM,Australia,184386,5441,151.4569,-32.3292,1.87,temperate,Irrigation,1.34,104.0,small
+3993,Lake Jindabyne RL,Australia,16630,2098,148.60624722,-36.34611111,24.13,temperate,Hydroelectricity,3.03,155.0,large
+877,"José López Portillo, N.L.",Mexico,9666,1071,-99.399722,24.9375,17.02,dry,Water supply,5.43,51.0,medium
+510,"Ing. Guillermo Blake Águilar, Sin.",Mexico,9647,7459,-108.3275,26.103611,16.66,tropical,Other or unknown,5.25,0.0,medium
+596,DILLON RESERVOIR,USA,9206,783,-106.05487,39.61614,12.31,cold,Recreation,2.4,0.0,medium
+1489,"SYLVAN LAKE AT ROME CITY, IN",USA,111733,7839,-85.37717646401306,41.49815494318253,2.28,cold,Recreation,0.09,209.0,small
+1063,Bardwell,USA,9482,1002,-96.64720917,32.25014877,11.8,temperate,Water supply,0.95,94.0,medium
+1402,"LAKE MENDOTA AT MADISON, WI",USA,9086,706,-89.37023591152733,43.09499361007139,41.12,cold,Other or unknown,0.24,37.0,large
+793,Greenbelt,USA,113005,3106,-100.8948669,35.00060654,3.74,dry,Recreation,1.12,64.0,small
+257,Pine Flat Dam,USA,9297,855,-119.325,36.833,15.41,temperate,Flood control,17.85,13.0,medium
+468,STRAWBERRY RESERVOIR (EXPANDED),USA,9194,772,-111.02659,40.13564,61.13,cold,Irrigation,1.28,187.0,large
+1115,GibbonsCreek,USA,113854,3299,-96.065406,30.609414,8.85,temperate,Hydroelectricity,0.3,49.0,medium
+525,RIDGWAY RESERVOIR,USA,112503,7907,-107.75914,38.23636,3.7,cold,Other or unknown,2.97,34.0,small
+1276,"Ángel Albino Corzo, Chis.",Mexico,9784,1095,-93.458611,17.446111,19.05,tropical,Hydroelectricity,0.35,22.0,large
+667,"Francisco Villa, Dgo.",Mexico,114813,3340,-103.960833,24.001667,3.97,dry,Irrigation,1.49,26.0,small
+1300,"Manuel Moreno Torres, Chis.",Mexico,9790,1096,-93.100556,16.941667,10.85,tropical,Hydroelectricity,0.83,35.0,medium
+296,Lake Isabella,USA,9345,895,-118.473,35.646,23.79,dry,Flood control,5.0,150.0,large

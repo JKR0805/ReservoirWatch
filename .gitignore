@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+
+# Raw GROWL files (download link in scripts/audit_growl.py)
+GROWL_Metadata.csv
+GROWL_Timeseries.zip
+
+# Earth Engine exports and map images, recreated by the scripts
+data/reservoirwatch_*/
+data/*_maps/

@@ -142,8 +142,8 @@ Earth Engine is the limiting resource. Modeling is tabular and should run on a l
 * **Benchmark first:** `scripts/gee_cost_check.py` runs the extraction for 3 reservoirs (small, medium and large for the cohort) over one sample year, records the EECU-hours, and projects the full period. Run it before scaling.
 * **Benchmark result:** the size-based projection from 3 reservoirs was too low. The pilot cost 1.8 times as much.
 * **Pilot result:** January 2017 to August 2025 at 20 m cost 154 EECU-hours for 20 reservoirs. The mean was 7.7 and the range 0.6 to 21.8. Area predicts cost poorly, because the number of images matters too: 39.5 km² cost 3.8, while 23.8 km² cost 21.8.
-* **Full cohort:** at the pilot mean, 60 reservoirs need about 460 EECU-hours in total, or about 310 beyond the pilot. 100 need about 770, or about 620 beyond the pilot.
-* **Current tier:** Contributor, so the full cohort should fit in one month's quota. Keep the project registered as noncommercial, or Earth Engine use is charged.
+* **Full cohort result:** all 60 reservoirs cost 753 EECU-hours, 599 of them for the 40 added after the pilot. That is about 15 each, twice the pilot mean. The costliest was 81.
+* **Current tier:** Contributor, so the full cohort fitted in one month's quota. Keep the project registered as noncommercial, or Earth Engine use is charged.
 * **No raw rasters:** run spatial reductions in Earth Engine and export only tables.
 * **Pixel size:** start at 20 m, the native resolution of the Sentinel-2 shortwave band (B11). Export in batches of 10–20.
 
@@ -186,7 +186,7 @@ These cover about 600 gauges with a looser filter than the cohort and use overla
 * A model limited to pre-gap data would be easy to beat, so every model gets both sides.
 * Little error is left to remove at 30 days. The headline results are 90 and 180 days, and 30 days is reported as a secondary case.
 
-On the 20 pilot reservoirs in 2023, linear interpolation did better than B0c: 0.24 against 0.35 σ at 90 days, and 0.46 against 0.52 at 180. The reference method will be chosen on all 60, so it may turn out to be linear interpolation.
+On all 60 reservoirs in 2023, linear interpolation had a lower median error than B0c: 0.27 against 0.37 σ at 90 days, and 0.54 against 0.59 at 180. At 30 days both were 0.12. The reference method is fixed in Week 3, and may turn out to be linear interpolation.
 
 ### Gap masking
 1. Mask contiguous 30-, 90- and 180-day blocks. Use the same gap lengths in training and testing.
@@ -201,6 +201,7 @@ On the 20 pilot reservoirs in 2023, linear interpolation did better than B0c: 0.
 * **Change within the gap:** water area is also given as its anomaly minus the straight line between the gap's edges. That mirrors how B0c treats the level.
 * **Link to level:** M3 and M4 get each sensor's correlation with the level, and the level change its water area implies, fitted on the reservoir's own training years. M2 gets the same for 90-day rain, so the comparison stays fair.
 * **Sensors:** optical and radar stay in separate columns, because radar is unreliable at some lakes. Radar passes in freezing weather are dropped.
+* **Blanks:** a satellite reading is left blank more than 60 days from a pass. A sensor with less than two years of history is left blank, because it cannot be scaled reliably. Both limits were set after viewing feature values but before any model was trained.
 * **No identifiers:** models never see the reservoir ID, name or coordinates.
 
 
@@ -269,7 +270,8 @@ ReservoirWatch/
 └── tests/
     ├── test_gee_extract.py      # DONE: radar cleanup tests
     ├── test_select_cohort.py    # DONE: cohort selection tests
-    └── test_leakage.py          # DONE: leakage tests
+    ├── test_leakage.py          # DONE: leakage tests
+    └── test_satellite_features.py  # DONE: blank satellite values
 ```
 
 Raw data, including the 300 MB GROWL archive, stays out of version control.
@@ -294,13 +296,13 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 **If the gate fails:** check the water masks first. If they are sound, narrow the cohort to reservoirs with gently sloping shores, state that limit, and continue.
 
 ### Week 2: Full extraction and features
-* [ ] Extract data for the 40 added reservoirs with `export_pilot.py cohort`.
+* [x] Extract data for the 40 added reservoirs with `export_pilot.py cohort`.
 * [x] Build `masking.py`, `build_features.py` and `baselines.py`. Leave out frozen-season radar passes.
 * [x] Write leakage tests:
   * Changing gauge values inside a gap changes no feature.
   * Normalization and seasonal curves use training years only, without a training gap's own years.
   * No basin appears in both train and test folds.
-* [ ] Run `make_features.py` on all 60 reservoirs. So far it has run on the 20 pilot ones.
+* [x] Run `make_features.py` on all 60 reservoirs.
 
 ### Week 3: Ablation
 * [ ] Tune on 2023, then fix the reference method and all settings.

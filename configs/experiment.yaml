@@ -9,4 +9,6 @@ periods:
 
 min_truth_share: 0.8      # Observed share of a gap's days needed to score it.
 train_gap_step_days: 30   # Training gaps may overlap. Validation and test gaps do not.
+max_pass_age_days: 60          # Older satellite readings are left blank.
+min_sensor_history_days: 730   # Days of history near a pass that a sensor needs to be scaled.
 train_day_step: 3         # Training keeps every third day, because neighbours are near copies.

@@ -8,6 +8,9 @@ Nothing inside a gap can reach a feature:
 
 Models predict target = level - seasonal, where seasonal is baseline B0c. Levels are in standard
 deviations of the history; level_mean and level_std convert them back to metres.
+
+Water area is blank more than max_pass_age_days from a pass. A sensor with less than
+min_sensor_history_days of history is blank throughout, because it cannot be scaled reliably.
 """
 
 import numpy as np
@@ -19,6 +22,7 @@ from src.models.baselines import edge_line, predict_baselines, seasonal_curve
 ONE_DAY = pd.Timedelta(days=1)
 SENSORS = ("optical", "radar")
 MIN_PAIRS = 30
+MAX_PASS_AGE = pd.Timedelta(days=CONFIG["max_pass_age_days"])
 CLIMATES = ["cold", "dry", "temperate", "tropical"]
 PURPOSES = [
     "Flood control", "Hydroelectricity", "Irrigation", "Other or unknown", "Recreation", "Water supply"
@@ -61,6 +65,13 @@ def anomaly(series, skip_years):
     return (series - past.mean()) / past.std() - season[series.index.day_of_year].to_numpy()
 
 
+def water_anomaly(daily, skip_years):
+    """Anomaly of a sensor's water area, or all blank if its history is too short."""
+    if daily[history_mask(daily.index, skip_years)].count() < CONFIG["min_sensor_history_days"]:
+        return daily * np.nan
+    return anomaly(daily, skip_years)
+
+
 def link_to_level(signal, level_anomaly, skip_years):
     """Correlation and slope of the level anomaly on a signal, over the history."""
     pairs = pd.DataFrame({"x": signal, "y": level_anomaly.reindex(signal.index)}).dropna()
@@ -90,7 +101,8 @@ class ReservoirFeatures:
         self.water_daily = {}
         for sensor, area in self.water.items():
             every_day = level.index.union(area.index)
-            self.water_daily[sensor] = area.reindex(every_day).interpolate("time")
+            near = area.reindex(every_day, method="nearest", tolerance=MAX_PASS_AGE).notna()
+            self.water_daily[sensor] = area.reindex(every_day).interpolate("time").where(near)
         rain, heat = climate["rain"], climate["temperature"]
         evaporation = climate["evaporation"]
         self.climate = {
@@ -111,7 +123,7 @@ class ReservoirFeatures:
             extra_rain = self.rain - seasonal_curve(past)[self.rain.index.day_of_year].to_numpy()
             self.exogenous[skip_years] = {
                 "climate": {k: anomaly(v, skip_years) for k, v in self.climate.items()},
-                "water": {k: anomaly(v, skip_years) for k, v in self.water_daily.items()},
+                "water": {k: water_anomaly(v, skip_years) for k, v in self.water_daily.items()},
                 # Running total of unusual rain, on the scale of a typical 90-day total.
                 "rain_total": extra_rain.fillna(0).cumsum()
                 / self.climate["rain_90"][past.index].std(),
@@ -177,6 +189,7 @@ class ReservoirFeatures:
                 found = (index >= 0) & (index < len(seen))
                 index = index.clip(0, len(seen) - 1)
                 age = np.abs((days - seen.index[index]).days)
+                found &= (age <= MAX_PASS_AGE.days) & seen.notna().to_numpy()[index]
                 rows[f"{sensor}_{side}"] = np.where(found, seen.to_numpy()[index], np.nan)
                 rows[f"{sensor}_{side}_age"] = np.where(found, age, np.nan)
 

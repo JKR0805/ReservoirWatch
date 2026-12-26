@@ -12,3 +12,21 @@ train_gap_step_days: 30   # Training gaps may overlap. Validation and test gaps 
 max_pass_age_days: 60          # Older satellite readings are left blank.
 min_sensor_history_days: 730   # Days of history near a pass that a sensor needs to be scaled.
 train_day_step: 3         # Training keeps every third day, because neighbours are near copies.
+
+# LightGBM search. All four models try the same settings and are scored the same way on 2023:
+# mean over reservoirs of log(RMSE) at the primary gap length.
+primary_gap_length: 90
+tuning:
+  trials: 24
+  max_trees: 1000
+  tree_step: 50             # The number of trees is chosen in steps of this size.
+  learning_rate: 0.03
+  final_seeds: 5            # Final models average this many seeds.
+  space:
+    base: [seasonal, linear]   # Models predict the level minus this baseline.
+    objective: [regression, huber]
+    num_leaves: [7, 15, 31, 63]
+    min_data_in_leaf: [200, 500, 1000, 2000, 5000]
+    feature_fraction: [0.3, 0.5, 0.8]
+    lambda_l2: [0, 10, 100]
+bootstrap_samples: 10000

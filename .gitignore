@@ -13,3 +13,9 @@ data/*_maps/
 
 # Built by scripts/make_features.py
 data/features/
+
+# Model runs, local and cloud
+out/
+kaggle_runs/
+colab_runs/
+data/results/

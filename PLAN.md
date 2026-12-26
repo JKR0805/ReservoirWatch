@@ -170,7 +170,14 @@ Real-time estimation, where only pre-gap readings exist, is a different task and
 | **M3** | M1 + Sentinel-1/2 water area | Value of satellite data without weather |
 | **M4** | M1 + climate + Sentinel-1/2 water area | Whether satellite data adds value beyond M2 |
 
-All models use LightGBM, the same tuning budget and the same splits. Satellite features include the nearest valid observation before *and* after each date, its age in days, and which sensor it came from.
+All models use LightGBM, the same tuning budget and the same splits. The rules below were set before any satellite model was scored:
+* **Search:** 24 random settings, the same for every model, listed in `configs/experiment.yaml`. They include which baseline the model corrects, B0b or B0c, because linear interpolation did better in 2023.
+* **Choice:** the setting and number of trees with the lowest mean log RMSE per reservoir at 90 days in 2023. The headline result still uses the median skill below.
+* **Weights:** every reservoir and gap length counts equally in training, so long gaps do not dominate.
+* **Level change after the gap:** often blank in 2023 but rarely in training. M1 alone decides whether all four models keep it.
+* **Final models:** average of 5 random seeds.
+
+Satellite features include the nearest valid observation before *and* after each date, its age in days, and which sensor it came from.
 
 ### Baseline check
 Median RMSE per reservoir in $\sigma$, from the audit script:
@@ -212,7 +219,7 @@ On all 60 reservoirs in 2023, linear interpolation had a lower median error than
 ### Metrics and decision rule
 * **Primary metric:** median across reservoirs of the skill score at 90 days on the temporal split:
   $$\text{SS}_{\text{sat}} = 1 - \frac{\text{RMSE}_{M4}}{\text{RMSE}_{\text{ref}}}$$
-  The reference is whichever of B0a–B0c, M1 or M2 has the lowest error on the 2023 validation data. It is fixed before the test data is used.
+  The reference is whichever of B0a–B0c, M1 or M2 has the lowest median RMSE at 90 days on the 2023 validation data. It is fixed before the test data is used.
 * **Uncertainty:** 95% bootstrap confidence interval, resampling river basins. Each reservoir's M4 and reference errors stay paired.
 * **Decision:** claim that satellite data helps only if the whole interval is above zero. Otherwise report the result as inconclusive or null.
 * **Also report:** M4 against M2, which isolates the satellite contribution; 180 and 30 days; the new-reservoir split; RMSE and MAE in $\sigma$ and metres; NSE and KGE; and the share of reservoirs that improve.
@@ -245,6 +252,7 @@ ReservoirWatch/
 │   ├── export_pilot.py          # DONE: pilot and cohort exports
 │   ├── check_pilot.py           # DONE: go/no-go check
 │   ├── make_features.py         # DONE: builds training and validation features
+│   ├── train_ablation.py        # Tunes on 2023; the final test is still to come
 │   └── gee_cost_check.py        # DONE: Earth Engine cost benchmark
 ├── src/
 │   ├── config.py                # DONE: reads experiment.yaml
@@ -258,9 +266,9 @@ ReservoirWatch/
 │   │   └── build_features.py    # DONE: features computed after masking
 │   ├── models/
 │   │   ├── baselines.py         # DONE: B0a-B0c
-│   │   └── train_ablation.py    # M1-M4 on both splits
+│   │   └── ablation.py          # DONE: M1-M4 settings, weights, training
 │   └── evaluation/
-│       ├── metrics.py           # Errors, skill score, clustered bootstrap
+│       ├── metrics.py           # DONE: errors, skill score, clustered bootstrap
 │       └── error_analysis.py    # Breakdowns and SHAP
 ├── notebooks/
 │   ├── 01_eda_growl.ipynb
@@ -271,7 +279,8 @@ ReservoirWatch/
     ├── test_gee_extract.py      # DONE: radar cleanup tests
     ├── test_select_cohort.py    # DONE: cohort selection tests
     ├── test_leakage.py          # DONE: leakage tests
-    └── test_satellite_features.py  # DONE: blank satellite values
+    ├── test_satellite_features.py  # DONE: blank satellite values
+    └── test_ablation.py         # DONE: scoring and training tests
 ```
 
 Raw data, including the 300 MB GROWL archive, stays out of version control.

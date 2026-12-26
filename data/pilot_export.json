@@ -1124,6 +1124,2246 @@
       "state": "SUCCEEDED",
       "eecu_hours": 0.02202310350206163,
       "error": null
+    },
+    "sentinel1_3803_2017": {
+      "id": "CEXL23MKHOFAKYO4NSF7MMKI",
+      "res_id": 3803,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.19166978624131945,
+      "error": null
+    },
+    "sentinel1_3803_2020": {
+      "id": "XXHGWGXY2PQWS4MUHRLFB2YS",
+      "res_id": 3803,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.18530341254340277,
+      "error": null
+    },
+    "sentinel1_3803_2023": {
+      "id": "HUJ7UWKNF4FKQWQSNUU42ZGA",
+      "res_id": 3803,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.16131267971462673,
+      "error": null
+    },
+    "sentinel2_3803_2017": {
+      "id": "7N5FR33ONODTZ3GIWO6SHVJP",
+      "res_id": 3803,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.06743580712212456,
+      "error": null
+    },
+    "sentinel2_3803_2020": {
+      "id": "LY2I4NAMRQYHM7INNMNQ6QVP",
+      "res_id": 3803,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.4160391913519965,
+      "error": null
+    },
+    "sentinel2_3803_2023": {
+      "id": "Q5274WMHBSDGWLOFKD3SCJJF",
+      "res_id": 3803,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5888690863715278,
+      "error": null
+    },
+    "climate_3803_2017": {
+      "id": "FNYIDXUQQ7C66UQJB7B7VDBW",
+      "res_id": 3803,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.023785550859239366,
+      "error": null
+    },
+    "sentinel1_3909_2017": {
+      "id": "ODNOY65VMNMK3LU66OWFCPTF",
+      "res_id": 3909,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.13267363654242623,
+      "error": null
+    },
+    "sentinel1_3909_2020": {
+      "id": "BWEUCWQIBVMQ5YN4CJRKDWHJ",
+      "res_id": 3909,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.19512027316623265,
+      "error": null
+    },
+    "sentinel1_3909_2023": {
+      "id": "DREQ3JUISZ23VNMXAXG6LVVW",
+      "res_id": 3909,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.09528679741753472,
+      "error": null
+    },
+    "sentinel2_3909_2017": {
+      "id": "TK2RCSZMKPMNLI6QB3K3GHCJ",
+      "res_id": 3909,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.06736248440212673,
+      "error": null
+    },
+    "sentinel2_3909_2020": {
+      "id": "DCSF5U46GYOLLARLGXSEH2KA",
+      "res_id": 3909,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.20302256266276042,
+      "error": null
+    },
+    "sentinel2_3909_2023": {
+      "id": "Z6YSZZRCNWL6UJNUFFGP3X66",
+      "res_id": 3909,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.3756136745876736,
+      "error": null
+    },
+    "climate_3909_2017": {
+      "id": "37BV452NX66KFNH7DHMXWUSQ",
+      "res_id": 3909,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.023769291771782768,
+      "error": null
+    },
+    "sentinel1_3923_2017": {
+      "id": "MCXZR25PMWMFVOF7GB2WPHCI",
+      "res_id": 3923,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.03619830237494575,
+      "error": null
+    },
+    "sentinel1_3923_2020": {
+      "id": "7XRTLCYKKAEOEKJXHU2XBW3W",
+      "res_id": 3923,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.06998580508761935,
+      "error": null
+    },
+    "sentinel1_3923_2023": {
+      "id": "B6D6UXZVWWXLGKHOD4EXPI23",
+      "res_id": 3923,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.026820625729031034,
+      "error": null
+    },
+    "sentinel2_3923_2017": {
+      "id": "QWYID6PWZSMPR7NMUP7WEOKY",
+      "res_id": 3923,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.061518334282769094,
+      "error": null
+    },
+    "sentinel2_3923_2020": {
+      "id": "U4B5ZHYADYGIVSAE34GDDBLB",
+      "res_id": 3923,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.275905999077691,
+      "error": null
+    },
+    "sentinel2_3923_2023": {
+      "id": "CDHFC5OE25PKJQDFOT5AUAC2",
+      "res_id": 3923,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.766065673828125,
+      "error": null
+    },
+    "climate_3923_2017": {
+      "id": "DOZ2XGLNR2R6THZKIPHH7MQO",
+      "res_id": 3923,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.01930013656616211,
+      "error": null
+    },
+    "sentinel1_802_2017": {
+      "id": "7KBCZIFO5IXWQGGTJEDFPBOH",
+      "res_id": 802,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.515173068576389,
+      "error": null
+    },
+    "sentinel1_802_2020": {
+      "id": "M34UFMXKTY2X433WX5KPKUHN",
+      "res_id": 802,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.2507899305555554,
+      "error": null
+    },
+    "sentinel1_802_2023": {
+      "id": "N7XC63GRTTG233VZXTSWNGLZ",
+      "res_id": 802,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.8272380913628472,
+      "error": null
+    },
+    "sentinel2_802_2017": {
+      "id": "6HQO5JR5MFCWNUOND3K7DCRN",
+      "res_id": 802,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.56421875,
+      "error": null
+    },
+    "sentinel2_802_2020": {
+      "id": "5GAPDST3GBKCT66OGJE5I6NL",
+      "res_id": 802,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.0537364366319446,
+      "error": null
+    },
+    "sentinel2_802_2023": {
+      "id": "U57TSRQZ6EO3QKROGWFA3PKQ",
+      "res_id": 802,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.1332052951388887,
+      "error": null
+    },
+    "climate_802_2017": {
+      "id": "4YMJ3W2IK3AEELCD464OKHFP",
+      "res_id": 802,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.01896362728542752,
+      "error": null
+    },
+    "sentinel1_675_2017": {
+      "id": "YLYFGZIS3IE3VQYXZ552TKFJ",
+      "res_id": 675,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6227255588107639,
+      "error": null
+    },
+    "sentinel1_675_2020": {
+      "id": "DVCGYVJYBZACZ5F45DTSLHJU",
+      "res_id": 675,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7122290717230902,
+      "error": null
+    },
+    "sentinel1_675_2023": {
+      "id": "7YOM7EPXZ3TXMWYNJMXV5CZ6",
+      "res_id": 675,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5647708468967014,
+      "error": null
+    },
+    "sentinel2_675_2017": {
+      "id": "7OSVQHU4D3S4PPBDWF6XN2KW",
+      "res_id": 675,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.14623380872938369,
+      "error": null
+    },
+    "sentinel2_675_2020": {
+      "id": "JLBRCOYSP2ZRPWRPBFFTMUPJ",
+      "res_id": 675,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.49596544053819447,
+      "error": null
+    },
+    "sentinel2_675_2023": {
+      "id": "4V4WCCFNPPSHOQCBRBQQDXGL",
+      "res_id": 675,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.582478773328993,
+      "error": null
+    },
+    "climate_675_2017": {
+      "id": "KE3EJVH6L7UKYEAUGXGSB4MR",
+      "res_id": 675,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.021607496473524307,
+      "error": null
+    },
+    "sentinel1_871_2017": {
+      "id": "ELEHKSW3U6BNPCIN7TZYCELT",
+      "res_id": 871,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 4.833076171875,
+      "error": null
+    },
+    "sentinel1_871_2020": {
+      "id": "AQRLVTCWM45BNVWWCVNM6RES",
+      "res_id": 871,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.019771050347222,
+      "error": null
+    },
+    "sentinel1_871_2023": {
+      "id": "JG7RF62OUBUAUJP2SJNLAWWS",
+      "res_id": 871,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.939525146484375,
+      "error": null
+    },
+    "sentinel2_871_2017": {
+      "id": "LQVMP656UMYKYZZL2KOKXS33",
+      "res_id": 871,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.42935299343532984,
+      "error": null
+    },
+    "sentinel2_871_2020": {
+      "id": "EDR3IYR6YHBYZYWL32W63HV2",
+      "res_id": 871,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.3306003146701388,
+      "error": null
+    },
+    "sentinel2_871_2023": {
+      "id": "QOZRBPZ2O7BHQZ6FAVXUDDIT",
+      "res_id": 871,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.6655946180555556,
+      "error": null
+    },
+    "climate_871_2017": {
+      "id": "2WUUT5XAKHU54ZB34LYULTSG",
+      "res_id": 871,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.023485565185546876,
+      "error": null
+    },
+    "sentinel1_509_2017": {
+      "id": "UNEL2PPMTV3JUHUOTLA2IFHY",
+      "res_id": 509,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.8000260416666665,
+      "error": null
+    },
+    "sentinel1_509_2020": {
+      "id": "AG4EOOY4ZEFHWTAF7WSEXQNX",
+      "res_id": 509,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.3517719184027777,
+      "error": null
+    },
+    "sentinel1_509_2023": {
+      "id": "DZD52IWKN5QZLYK5C3EJOGWC",
+      "res_id": 509,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.6314885796440972,
+      "error": null
+    },
+    "sentinel2_509_2017": {
+      "id": "OKCHW2R55YA4LOPBLZWLCFG7",
+      "res_id": 509,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 9.565164930555556,
+      "error": null
+    },
+    "sentinel2_509_2020": {
+      "id": "ITMSADNUYX3L2ECNJ535CXU4",
+      "res_id": 509,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 14.469925130208333,
+      "error": null
+    },
+    "sentinel2_509_2023": {
+      "id": "KFEELUFKLCZN3QWCK2LX2MHO",
+      "res_id": 509,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 11.741586371527777,
+      "error": null
+    },
+    "climate_509_2017": {
+      "id": "64TQVRJB5WN46KYV7FUKE7H4",
+      "res_id": 509,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02090482923719618,
+      "error": null
+    },
+    "sentinel1_657_2017": {
+      "id": "NFKCKZ34NAHQGXACD54ZPRWP",
+      "res_id": 657,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.1790874565972222,
+      "error": null
+    },
+    "sentinel1_657_2020": {
+      "id": "6KQ6QGMXGSFA6DC4S7NCXAIY",
+      "res_id": 657,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7537734646267361,
+      "error": null
+    },
+    "sentinel1_657_2023": {
+      "id": "W3QJL2HCAMLGQCCYWMNTNPIC",
+      "res_id": 657,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.2430084228515625,
+      "error": null
+    },
+    "sentinel2_657_2017": {
+      "id": "356ZIF2R54FNCB2YAQTQWTEP",
+      "res_id": 657,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.10035400390625,
+      "error": null
+    },
+    "sentinel2_657_2020": {
+      "id": "BOSO55VSJASAISMU222EES2V",
+      "res_id": 657,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.33987413194444444,
+      "error": null
+    },
+    "sentinel2_657_2023": {
+      "id": "CIDRXECSI7KNPPRUBJFLQGHW",
+      "res_id": 657,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.41836239284939236,
+      "error": null
+    },
+    "climate_657_2017": {
+      "id": "ZZOOQQP72AS26TAVSOACLAEO",
+      "res_id": 657,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.023376324971516926,
+      "error": null
+    },
+    "sentinel1_382_2017": {
+      "id": "VF6VEWYBUCXMZ2NWPSPNZO65",
+      "res_id": 382,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.09386866251627604,
+      "error": null
+    },
+    "sentinel1_382_2020": {
+      "id": "WTWXJXATW75XNSU2KFM4GAK5",
+      "res_id": 382,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.20092210557725695,
+      "error": null
+    },
+    "sentinel1_382_2023": {
+      "id": "VYYMUDCGZXW6GZQNIDC2ONU2",
+      "res_id": 382,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.18793470594618056,
+      "error": null
+    },
+    "sentinel2_382_2017": {
+      "id": "STX5PLCSJPP7BL32KQ2BGZSB",
+      "res_id": 382,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.29823706732855904,
+      "error": null
+    },
+    "sentinel2_382_2020": {
+      "id": "UCIKUHW6VV7GSID4TT6MZVUC",
+      "res_id": 382,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.35696007622612846,
+      "error": null
+    },
+    "sentinel2_382_2023": {
+      "id": "6LSIVU63GD7JSBZYK5VVDD7O",
+      "res_id": 382,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.20303858439127603,
+      "error": null
+    },
+    "climate_382_2017": {
+      "id": "W6VSZWXCI6C7SRA5ZRT3VOO6",
+      "res_id": 382,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.025718998379177516,
+      "error": null
+    },
+    "sentinel1_541_2017": {
+      "id": "MTJVG22EAH3EQHCRSIPETAQ6",
+      "res_id": 541,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6284809027777778,
+      "error": null
+    },
+    "sentinel1_541_2020": {
+      "id": "4LHUDZXVRMTKO63JIGDEGJ2I",
+      "res_id": 541,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5009275309244792,
+      "error": null
+    },
+    "sentinel1_541_2023": {
+      "id": "4ZFU2IPPIMYDSJAVHNGVKPV4",
+      "res_id": 541,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.2849319118923611,
+      "error": null
+    },
+    "sentinel2_541_2017": {
+      "id": "QQS3IFXNMY3VJRKOX2USFKMH",
+      "res_id": 541,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.38299560546875,
+      "error": null
+    },
+    "sentinel2_541_2020": {
+      "id": "BOPRX7IICZSRIN75UX4YZJAY",
+      "res_id": 541,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.44154927571614583,
+      "error": null
+    },
+    "sentinel2_541_2023": {
+      "id": "5FZ2MYSFRIQLJWNTWW5DFAO4",
+      "res_id": 541,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.38212426079644096,
+      "error": null
+    },
+    "climate_541_2017": {
+      "id": "GSXGWWVZSE35C2HBCFN6LAK5",
+      "res_id": 541,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.013515206442938911,
+      "error": null
+    },
+    "sentinel1_965_2017": {
+      "id": "NQ3HPOLWP4H4RO6KQ3XOX3PT",
+      "res_id": 965,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.4338198513454861,
+      "error": null
+    },
+    "sentinel1_965_2020": {
+      "id": "24CC2GM4TPVNCOUQYKXKLCFW",
+      "res_id": 965,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.28823164198133683,
+      "error": null
+    },
+    "sentinel1_965_2023": {
+      "id": "Q766PL7BYAN7FNZVPI7ZOH54",
+      "res_id": 965,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.0665541288587782,
+      "error": null
+    },
+    "sentinel2_965_2017": {
+      "id": "DBSRZ2BGJIKFWUPZBLJ3HDC2",
+      "res_id": 965,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.040406828986273874,
+      "error": null
+    },
+    "sentinel2_965_2020": {
+      "id": "PX3IVJJJCDXRYG45DX7EDXFS",
+      "res_id": 965,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.16674212985568576,
+      "error": null
+    },
+    "sentinel2_965_2023": {
+      "id": "3ORHX3X23D5VXFQWIGVVF67D",
+      "res_id": 965,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.2901382785373264,
+      "error": null
+    },
+    "climate_965_2017": {
+      "id": "RMVGI4GBSV7MEEDAVNJASQEV",
+      "res_id": 965,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.015629040400187175,
+      "error": null
+    },
+    "sentinel1_1164_2017": {
+      "id": "HQYRV7CM7RJDTB7QJOXLMZYO",
+      "res_id": 1164,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.246648763020834,
+      "error": null
+    },
+    "sentinel1_1164_2020": {
+      "id": "3VUOPDPHGOFQ3JVVXF46WEIK",
+      "res_id": 1164,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.070354817708333,
+      "error": null
+    },
+    "sentinel1_1164_2023": {
+      "id": "E6YZBTHIZHNDZMNYJKYPTE7F",
+      "res_id": 1164,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.51889404296875,
+      "error": null
+    },
+    "sentinel2_1164_2017": {
+      "id": "DTZJKGLUONN7R74MCBX27IFT",
+      "res_id": 1164,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.219776611328125,
+      "error": null
+    },
+    "sentinel2_1164_2020": {
+      "id": "XNOOCYZD66U3QNMENXI4LJIW",
+      "res_id": 1164,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.4220574273003472,
+      "error": null
+    },
+    "sentinel2_1164_2023": {
+      "id": "MNRFT6PYFAOXJD6Y3TMZ6XWB",
+      "res_id": 1164,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.8737754991319444,
+      "error": null
+    },
+    "climate_1164_2017": {
+      "id": "OTL72TPDEHDJFZFUQ74JCWAY",
+      "res_id": 1164,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.021667857699924045,
+      "error": null
+    },
+    "sentinel1_839_2017": {
+      "id": "SE4BN6QMXQBVJRIFYBM7WMRU",
+      "res_id": 839,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.37861796061197917,
+      "error": null
+    },
+    "sentinel1_839_2020": {
+      "id": "MVOQTMKTQAW3ZRHRYTHHFU6A",
+      "res_id": 839,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.4696178521050347,
+      "error": null
+    },
+    "sentinel1_839_2023": {
+      "id": "WVNI7JVJNTVI3SMCUVQFT3UA",
+      "res_id": 839,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.31212083604600693,
+      "error": null
+    },
+    "sentinel2_839_2017": {
+      "id": "ALOYCQNYTE54FUZYTW7ISUIE",
+      "res_id": 839,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.18700575086805554,
+      "error": null
+    },
+    "sentinel2_839_2020": {
+      "id": "SBEUGORBXWSQHXFPFGNHLSTB",
+      "res_id": 839,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.1986441887749566,
+      "error": null
+    },
+    "sentinel2_839_2023": {
+      "id": "MANXUHKAQOEIT5O4E5Y5JYXD",
+      "res_id": 839,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.16540898640950522,
+      "error": null
+    },
+    "climate_839_2017": {
+      "id": "QRZHCUZQBUKKUQLI3NYXNSMN",
+      "res_id": 839,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.021083460913764104,
+      "error": null
+    },
+    "sentinel1_842_2017": {
+      "id": "H7OFTZLLDWTY5KGXR3JREHIV",
+      "res_id": 842,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.4340643988715276,
+      "error": null
+    },
+    "sentinel1_842_2020": {
+      "id": "O62GUPT5R7V32JJBOID3BOVX",
+      "res_id": 842,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.5953084309895833,
+      "error": null
+    },
+    "sentinel1_842_2023": {
+      "id": "RCT4PIL7CJU4TUVTB2CU2NMP",
+      "res_id": 842,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.238515625,
+      "error": null
+    },
+    "sentinel2_842_2017": {
+      "id": "LS6IT2UKJZZRWRDI4Z4HQX6X",
+      "res_id": 842,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7981087917751736,
+      "error": null
+    },
+    "sentinel2_842_2020": {
+      "id": "5DLUXDAUJVHQC5QQQEG3CP3U",
+      "res_id": 842,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.0129717339409723,
+      "error": null
+    },
+    "sentinel2_842_2023": {
+      "id": "IOC63JLN5KKBPN233MQFUVA5",
+      "res_id": 842,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.377086859809028,
+      "error": null
+    },
+    "climate_842_2017": {
+      "id": "GVK5NFQYNOKR5KDSE236DSNR",
+      "res_id": 842,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.022193548414442273,
+      "error": null
+    },
+    "sentinel1_1703_2017": {
+      "id": "KT3OPHJ7O7KH6OVRKEWL43RQ",
+      "res_id": 1703,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5564815266927083,
+      "error": null
+    },
+    "sentinel1_1703_2020": {
+      "id": "DXEIBC6PEEH62KYF4MKJ7P6J",
+      "res_id": 1703,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6953775363498264,
+      "error": null
+    },
+    "sentinel1_1703_2023": {
+      "id": "4OVIOIFWPYGK5LVBJMJDA55A",
+      "res_id": 1703,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6620355902777778,
+      "error": null
+    },
+    "sentinel2_1703_2017": {
+      "id": "FLYEEXIQX7ENAWAVSPJOQFRH",
+      "res_id": 1703,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.5867529296875,
+      "error": null
+    },
+    "sentinel2_1703_2020": {
+      "id": "S6M6OXVAUCFPQBIZWOMSXH4I",
+      "res_id": 1703,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.0579267035590276,
+      "error": null
+    },
+    "sentinel2_1703_2023": {
+      "id": "W7CF7FVAXSFBUN5OGSGKP4YT",
+      "res_id": 1703,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.5855528428819445,
+      "error": null
+    },
+    "climate_1703_2017": {
+      "id": "EGOUF5CHRMHC63QDW2FG7RZQ",
+      "res_id": 1703,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.026670574612087675,
+      "error": null
+    },
+    "sentinel1_440_2017": {
+      "id": "4TFJA7GOR3WGG7MMMGX7D6EV",
+      "res_id": 440,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.8184107123480903,
+      "error": null
+    },
+    "sentinel1_440_2020": {
+      "id": "2V22QLWOOJ5COVAMP63UJCN2",
+      "res_id": 440,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7437186686197916,
+      "error": null
+    },
+    "sentinel1_440_2023": {
+      "id": "XIEKWO2OU6KNTYKTFQ2GYHBF",
+      "res_id": 440,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.17804031372070311,
+      "error": null
+    },
+    "sentinel2_440_2017": {
+      "id": "TV6AWSBO3CACFQ3FTNCV2LTM",
+      "res_id": 440,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.8889128960503472,
+      "error": null
+    },
+    "sentinel2_440_2020": {
+      "id": "5ZLW4DT3AMLRSSZ3BZ7GVBHD",
+      "res_id": 440,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.6681336805555556,
+      "error": null
+    },
+    "sentinel2_440_2023": {
+      "id": "TNMDAQGHA6Y7XF43XIYZIA54",
+      "res_id": 440,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.703259548611111,
+      "error": null
+    },
+    "climate_440_2017": {
+      "id": "USL36SNEBRUXAF7FOC2STAXC",
+      "res_id": 440,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.022433575524224175,
+      "error": null
+    },
+    "sentinel1_1217_2017": {
+      "id": "43COEHHDIYVOHMFQJ55WCYW3",
+      "res_id": 1217,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.9820369466145833,
+      "error": null
+    },
+    "sentinel1_1217_2020": {
+      "id": "ASNIBVP6NCETMNHHX2FIDGMY",
+      "res_id": 1217,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.3084107801649305,
+      "error": null
+    },
+    "sentinel1_1217_2023": {
+      "id": "SBF5SQPKO5QSKYVHKUYF22PQ",
+      "res_id": 1217,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6127905951605903,
+      "error": null
+    },
+    "sentinel2_1217_2017": {
+      "id": "F6DYB2JMQGX6KFQ5MYUC76H7",
+      "res_id": 1217,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 4.8999462890625,
+      "error": null
+    },
+    "sentinel2_1217_2020": {
+      "id": "Q5KJBHVLY7HPMCVOZRRCG4J2",
+      "res_id": 1217,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 6.392876519097222,
+      "error": null
+    },
+    "sentinel2_1217_2023": {
+      "id": "HHOZGDB6BX36TJKCSJVRUVMM",
+      "res_id": 1217,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 6.3160568576388885,
+      "error": null
+    },
+    "climate_1217_2017": {
+      "id": "57ACEKG4MV4DTZGE7EDVFPRR",
+      "res_id": 1217,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.022616377936469183,
+      "error": null
+    },
+    "sentinel1_202_2017": {
+      "id": "WV3PBYTKGLIO3FZYV25HXHRY",
+      "res_id": 202,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.43704857720269097,
+      "error": null
+    },
+    "sentinel1_202_2020": {
+      "id": "XNAMNS3FTLRPMYRJWPTOQKPY",
+      "res_id": 202,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5436526489257812,
+      "error": null
+    },
+    "sentinel1_202_2023": {
+      "id": "RJRWCLA3SNTPBBPOTZRKQRIP",
+      "res_id": 202,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.24110585530598957,
+      "error": null
+    },
+    "sentinel2_202_2017": {
+      "id": "NDXOHU2JPDP6XMRISQ7UX7ZH",
+      "res_id": 202,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.112421400282118,
+      "error": null
+    },
+    "sentinel2_202_2020": {
+      "id": "RKYGBMGRVWF45IITVJR5M56U",
+      "res_id": 202,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.406571994357639,
+      "error": null
+    },
+    "sentinel2_202_2023": {
+      "id": "QUFEELGNNXEJOGISBUHVHPYB",
+      "res_id": 202,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.5505094401041666,
+      "error": null
+    },
+    "climate_202_2017": {
+      "id": "D3LIQT4JTG25BEMFWRZNUH2N",
+      "res_id": 202,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.017179857889811197,
+      "error": null
+    },
+    "sentinel1_972_2017": {
+      "id": "IIBZELY36XI3NQWCYV67WP25",
+      "res_id": 972,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5928179931640625,
+      "error": null
+    },
+    "sentinel1_972_2020": {
+      "id": "EKSEJVUHWQVUVOTSVCUD7GDC",
+      "res_id": 972,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6811542426215278,
+      "error": null
+    },
+    "sentinel1_972_2023": {
+      "id": "7GWJLMSFMFWEHDXWFNSU6GGQ",
+      "res_id": 972,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.38381418863932293,
+      "error": null
+    },
+    "sentinel2_972_2017": {
+      "id": "XU5WKWEVZ6CHVDSLXW7JFKT7",
+      "res_id": 972,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 12.759640842013889,
+      "error": null
+    },
+    "sentinel2_972_2020": {
+      "id": "EZJULZ4EZEVUN27L3N3TWGJB",
+      "res_id": 972,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 13.933679470486112,
+      "error": null
+    },
+    "sentinel2_972_2023": {
+      "id": "CBPWYSL2B3SBZIDYLTNCUYNC",
+      "res_id": 972,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 12.038996310763888,
+      "error": null
+    },
+    "climate_972_2017": {
+      "id": "FGW5SMH46U5T2GEWA5JJJKWR",
+      "res_id": 972,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.01867323981391059,
+      "error": null
+    },
+    "sentinel1_1214_2017": {
+      "id": "VUVDE3L2L3SZTH652WZAW7OH",
+      "res_id": 1214,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.12005212571885851,
+      "error": null
+    },
+    "sentinel1_1214_2020": {
+      "id": "TJO4M3SESJ4DMTRVV2GKWQMQ",
+      "res_id": 1214,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.20824795193142362,
+      "error": null
+    },
+    "sentinel1_1214_2023": {
+      "id": "YDRM5DV3BNAIEKT5CCNXDJDF",
+      "res_id": 1214,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.1430164082845052,
+      "error": null
+    },
+    "sentinel2_1214_2017": {
+      "id": "DDEKJBXCK2QUINFBAEBUMYXJ",
+      "res_id": 1214,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.533669162326389,
+      "error": null
+    },
+    "sentinel2_1214_2020": {
+      "id": "FLJQJYYWWLZ7VGBDJ6ASN3UI",
+      "res_id": 1214,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.316481391059028,
+      "error": null
+    },
+    "sentinel2_1214_2023": {
+      "id": "CVSL6YYYGSOJXNMG22RVUOML",
+      "res_id": 1214,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.9019061957465278,
+      "error": null
+    },
+    "climate_1214_2017": {
+      "id": "TXO5OX4Z6Z75RAUVKQMITR4A",
+      "res_id": 1214,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.024174264272054036,
+      "error": null
+    },
+    "sentinel1_762_2017": {
+      "id": "PTOWQWIUMPQ3HBAIHXEMW4DW",
+      "res_id": 762,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6079947916666667,
+      "error": null
+    },
+    "sentinel1_762_2020": {
+      "id": "BKND5NM7KKH6QJBB6E43VOLY",
+      "res_id": 762,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.0332264539930556,
+      "error": null
+    },
+    "sentinel1_762_2023": {
+      "id": "2K2TYNS4L6HLWYUSJNSDL3EV",
+      "res_id": 762,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.5212303331163195,
+      "error": null
+    },
+    "sentinel2_762_2017": {
+      "id": "RBV66XOWIYQKNNTSMNR7KNFC",
+      "res_id": 762,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.9533321126302083,
+      "error": null
+    },
+    "sentinel2_762_2020": {
+      "id": "CA7LZQ46WD2OYPFMEDT5U6T6",
+      "res_id": 762,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.812361111111111,
+      "error": null
+    },
+    "sentinel2_762_2023": {
+      "id": "PAYGXUZZMJIHTKR2JRSPYEMK",
+      "res_id": 762,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.2880552842881943,
+      "error": null
+    },
+    "climate_762_2017": {
+      "id": "I72J24YCMGXT6ZVMDNIOBNAE",
+      "res_id": 762,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.020693908267551,
+      "error": null
+    },
+    "sentinel1_531_2017": {
+      "id": "7X4GPZE3TBCZS4IWB3HZMS4A",
+      "res_id": 531,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.36429524739583335,
+      "error": null
+    },
+    "sentinel1_531_2020": {
+      "id": "UXBDLL3XFNBHZMCVDXXOJQ44",
+      "res_id": 531,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.22745217217339408,
+      "error": null
+    },
+    "sentinel1_531_2023": {
+      "id": "VMVYPFJCNKFHNEEIPMQXSWD3",
+      "res_id": 531,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.22860821194118924,
+      "error": null
+    },
+    "sentinel2_531_2017": {
+      "id": "SHQSSIRYAGOEYCRQ3KBNG34Y",
+      "res_id": 531,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.0819872368706598,
+      "error": null
+    },
+    "sentinel2_531_2020": {
+      "id": "OPY6GGHX6IJK57OQ2HRQUOZ4",
+      "res_id": 531,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.3466316731770833,
+      "error": null
+    },
+    "sentinel2_531_2023": {
+      "id": "5SFXFTH7PPTE2VEIXW64XOMH",
+      "res_id": 531,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.3170149739583332,
+      "error": null
+    },
+    "climate_531_2017": {
+      "id": "ZJFDIZR7QV7ZLF7KKRNJT3I4",
+      "res_id": 531,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02040207544962565,
+      "error": null
+    },
+    "sentinel1_125_2017": {
+      "id": "5PKXGD7J5SORX4F3BLG3OIRS",
+      "res_id": 125,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.4924052937825521,
+      "error": null
+    },
+    "sentinel1_125_2020": {
+      "id": "5SQZ5KFJOU26DNUDXOJIDHWO",
+      "res_id": 125,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6353891330295139,
+      "error": null
+    },
+    "sentinel1_125_2023": {
+      "id": "AH75NRQ4WKNG3U2WAAYKPKOM",
+      "res_id": 125,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6868424479166667,
+      "error": null
+    },
+    "sentinel2_125_2017": {
+      "id": "UGC557GTWVHPH2XW76DCLYEQ",
+      "res_id": 125,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.3623963758680557,
+      "error": null
+    },
+    "sentinel2_125_2020": {
+      "id": "LJYFHREBVF4YM43O6AXITLTK",
+      "res_id": 125,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.8112201605902776,
+      "error": null
+    },
+    "sentinel2_125_2023": {
+      "id": "DVRZLIWWK4CVHUGAJVFZCCM6",
+      "res_id": 125,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.175659450954861,
+      "error": null
+    },
+    "climate_125_2017": {
+      "id": "IZQSA7AHVK6TALVT447FA5AP",
+      "res_id": 125,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02103240754869249,
+      "error": null
+    },
+    "sentinel1_377_2017": {
+      "id": "BB6AENY4P27ZXSOM3N6C3EP5",
+      "res_id": 377,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 6.688408745659722,
+      "error": null
+    },
+    "sentinel1_377_2020": {
+      "id": "A6ETHQCK2E2N7IXDUDRDJRKN",
+      "res_id": 377,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 6.0283251953125,
+      "error": null
+    },
+    "sentinel1_377_2023": {
+      "id": "6OPDCFKXB7GFFGRBXSQVKYEJ",
+      "res_id": 377,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.3005303276909723,
+      "error": null
+    },
+    "sentinel2_377_2017": {
+      "id": "TSYV77TMWKCBJ5OLXPKX2IU7",
+      "res_id": 377,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 19.082330729166667,
+      "error": null
+    },
+    "sentinel2_377_2020": {
+      "id": "ABB2AIERTHALYAPBEROLLKUE",
+      "res_id": 377,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 22.388917100694446,
+      "error": null
+    },
+    "sentinel2_377_2023": {
+      "id": "EQLI5EB5QUZQ3JYCVNPOEJAE",
+      "res_id": 377,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 22.292578125,
+      "error": null
+    },
+    "climate_377_2017": {
+      "id": "BY2JOUEB7RMYG5OYAH7GMRVH",
+      "res_id": 377,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.024820704989963107,
+      "error": null
+    },
+    "sentinel1_417_2017": {
+      "id": "D2G34DTD4HVJ3XIWZA6NSUH2",
+      "res_id": 417,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.38595703125,
+      "error": null
+    },
+    "sentinel1_417_2020": {
+      "id": "BJHOBD4TISLL7HZXA52ZCHGL",
+      "res_id": 417,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 9.92432400173611,
+      "error": null
+    },
+    "sentinel1_417_2023": {
+      "id": "ZRH3QDPH4GF5HR5T4KKFN3RH",
+      "res_id": 417,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.064581570095486,
+      "error": null
+    },
+    "sentinel2_417_2017": {
+      "id": "2RSWGDY5NJXE6RLMCPKQECBG",
+      "res_id": 417,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 21.63877387152778,
+      "error": null
+    },
+    "sentinel2_417_2020": {
+      "id": "PKSGGCN5CWYPJJWF26MYB2XM",
+      "res_id": 417,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 22.05558376736111,
+      "error": null
+    },
+    "sentinel2_417_2023": {
+      "id": "LDLRB4FDHURYEX3HDZRJQIV3",
+      "res_id": 417,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 19.57792751736111,
+      "error": null
+    },
+    "climate_417_2017": {
+      "id": "VR6WVJ62CGUZSQ7YK44VG3TI",
+      "res_id": 417,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.024787576463487414,
+      "error": null
+    },
+    "sentinel1_28_2017": {
+      "id": "XAPGVYGUYPJRADZ7TPXBUYMX",
+      "res_id": 28,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.9443767632378472,
+      "error": null
+    },
+    "sentinel1_28_2020": {
+      "id": "Z6L5YKJEZETP6QL3V4CO4QER",
+      "res_id": 28,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.735384521484375,
+      "error": null
+    },
+    "sentinel1_28_2023": {
+      "id": "NW2POWBLKF3UIGPSKONFFENA",
+      "res_id": 28,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.8008740234375,
+      "error": null
+    },
+    "sentinel2_28_2017": {
+      "id": "RJIBLXISSH32WZKTZXTMKFPG",
+      "res_id": 28,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.298479275173611,
+      "error": null
+    },
+    "sentinel2_28_2020": {
+      "id": "AH7E2LKPAKQGRHXGEUUU4OZO",
+      "res_id": 28,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 8.944525824652779,
+      "error": null
+    },
+    "sentinel2_28_2023": {
+      "id": "ZGGVNTUZT6E7FSNZL6RSHPOG",
+      "res_id": 28,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 6.795742730034722,
+      "error": null
+    },
+    "climate_28_2017": {
+      "id": "OEAOZ43PPNATKBZTOJK2L5XL",
+      "res_id": 28,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.04009262932671441,
+      "error": null
+    },
+    "sentinel1_1399_2017": {
+      "id": "NU3FGZHNPKJTHSIWEN6FJSSI",
+      "res_id": 1399,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.44361640082465276,
+      "error": null
+    },
+    "sentinel1_1399_2020": {
+      "id": "HW7YWLHKG5HFZOTNFHYLCVYR",
+      "res_id": 1399,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.3271348402235243,
+      "error": null
+    },
+    "sentinel1_1399_2023": {
+      "id": "C5SW4AOO2WFFGH5DVJ4YJE7M",
+      "res_id": 1399,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02345585929022895,
+      "error": null
+    },
+    "sentinel2_1399_2017": {
+      "id": "X7QSUEB6ZQBYA2FQJZGI5HVU",
+      "res_id": 1399,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 11.81257052951389,
+      "error": null
+    },
+    "sentinel2_1399_2020": {
+      "id": "TQVFRXUB6XXA45S7SXTDAKD2",
+      "res_id": 1399,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 16.575172526041666,
+      "error": null
+    },
+    "sentinel2_1399_2023": {
+      "id": "FJK5NTFYH5LGUKQNRP2L7R33",
+      "res_id": 1399,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 11.650447048611111,
+      "error": null
+    },
+    "climate_1399_2017": {
+      "id": "7HRDX2DKQ6ZPMHRJYTUO2EU7",
+      "res_id": 1399,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.026352066463894316,
+      "error": null
+    },
+    "sentinel1_1547_2017": {
+      "id": "WN6XV6JMN5HONXKVRFAXTX4N",
+      "res_id": 1547,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.06342762417263455,
+      "error": null
+    },
+    "sentinel1_1547_2020": {
+      "id": "BKEWDUEBFOB3W4IZNR6GKF4D",
+      "res_id": 1547,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.0855311754014757,
+      "error": null
+    },
+    "sentinel1_1547_2023": {
+      "id": "BH6FKHKDFKAPNADQQWRCRCAM",
+      "res_id": 1547,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.054178377787272136,
+      "error": null
+    },
+    "sentinel2_1547_2017": {
+      "id": "HEWDFYZTGKUQZKXWQ6RBF44O",
+      "res_id": 1547,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7091612413194445,
+      "error": null
+    },
+    "sentinel2_1547_2020": {
+      "id": "EMJXOWGL3LYG76GONGCPP3AL",
+      "res_id": 1547,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.9633749050564236,
+      "error": null
+    },
+    "sentinel2_1547_2023": {
+      "id": "F6WS52I47RNAGGCUE64P3VVU",
+      "res_id": 1547,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7152504475911459,
+      "error": null
+    },
+    "climate_1547_2017": {
+      "id": "H4JWPXURI22QNR3PX3IV5KHE",
+      "res_id": 1547,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.021727657318115233,
+      "error": null
+    },
+    "sentinel1_1385_2017": {
+      "id": "IPYCU2CGOAHCVXWLPNP7N2CX",
+      "res_id": 1385,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7340854899088541,
+      "error": null
+    },
+    "sentinel1_1385_2020": {
+      "id": "IJUDXAOWF7WCRTPVLMZESA2S",
+      "res_id": 1385,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5846610514322916,
+      "error": null
+    },
+    "sentinel1_1385_2023": {
+      "id": "4KAMTZMDEEGMZ67DBZDD5J2Q",
+      "res_id": 1385,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.3954462687174479,
+      "error": null
+    },
+    "sentinel2_1385_2017": {
+      "id": "HPZPUI56TH2CZ5XNEP5I62BJ",
+      "res_id": 1385,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.4001296657986115,
+      "error": null
+    },
+    "sentinel2_1385_2020": {
+      "id": "FY2VSP5XBS57Q7EJNEQEN26I",
+      "res_id": 1385,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 7.451484375,
+      "error": null
+    },
+    "sentinel2_1385_2023": {
+      "id": "CHT3QFC2RL5P46ODTGZWZUH7",
+      "res_id": 1385,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.4631982421875,
+      "error": null
+    },
+    "climate_1385_2017": {
+      "id": "JXX74M4XD4EM36FI46LALWGJ",
+      "res_id": 1385,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.014898395538330078,
+      "error": null
+    },
+    "sentinel1_1451_2017": {
+      "id": "3HQUXGPQ3Z3V3HKWXX73H5BF",
+      "res_id": 1451,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.1514798990885418,
+      "error": null
+    },
+    "sentinel1_1451_2020": {
+      "id": "AJG3ICWE2JXVXNLDCKRK2SHC",
+      "res_id": 1451,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.4555369737413195,
+      "error": null
+    },
+    "sentinel1_1451_2023": {
+      "id": "YEW2ZXTSS4PNMUTLK6HAWVGH",
+      "res_id": 1451,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.2473497178819444,
+      "error": null
+    },
+    "sentinel2_1451_2017": {
+      "id": "DQG2TR2VUDL7UDI7O3ELYEII",
+      "res_id": 1451,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.9709198676215278,
+      "error": null
+    },
+    "sentinel2_1451_2020": {
+      "id": "MJYJRMIUE3Y47MCERSTXMCUI",
+      "res_id": 1451,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.8371096462673613,
+      "error": null
+    },
+    "sentinel2_1451_2023": {
+      "id": "IZWF3XGHHMBLUN6GUO5IX3SJ",
+      "res_id": 1451,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.4217247178819443,
+      "error": null
+    },
+    "climate_1451_2017": {
+      "id": "4JVFS5N63K6M3ZHC7G452SFX",
+      "res_id": 1451,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.021061475541856552,
+      "error": null
+    },
+    "sentinel1_98_2017": {
+      "id": "ZAQXXSXCK5GJEHBKWFUPSTP3",
+      "res_id": 98,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.5741741265190972,
+      "error": null
+    },
+    "sentinel1_98_2020": {
+      "id": "YX73XTVBYVHXPKP4ESZBD7JG",
+      "res_id": 98,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.498388400607639,
+      "error": null
+    },
+    "sentinel1_98_2023": {
+      "id": "SBQQ5LVB3KPTZKL57JGSRYN2",
+      "res_id": 98,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.1054459635416667,
+      "error": null
+    },
+    "sentinel2_98_2017": {
+      "id": "O3CIY4GH75B5OGD6XABZ32LU",
+      "res_id": 98,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.4562417263454861,
+      "error": null
+    },
+    "sentinel2_98_2020": {
+      "id": "ZLTAED5TX25273TTDXLKA4IA",
+      "res_id": 98,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.51974853515625,
+      "error": null
+    },
+    "sentinel2_98_2023": {
+      "id": "FHEEZWVGQVYS2OAEEJPPROCL",
+      "res_id": 98,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.35806603325737846,
+      "error": null
+    },
+    "climate_98_2017": {
+      "id": "LYUCQCMJ66YCJUYOLR37O6EY",
+      "res_id": 98,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.020937355889214408,
+      "error": null
+    },
+    "sentinel1_1401_2017": {
+      "id": "BNTWWIGVCSHJO2GSAOUSDMDK",
+      "res_id": 1401,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.2520959133572049,
+      "error": null
+    },
+    "sentinel1_1401_2020": {
+      "id": "SGLJRZSUI7B3TCE6D4NS7MKJ",
+      "res_id": 1401,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.2332091267903646,
+      "error": null
+    },
+    "sentinel1_1401_2023": {
+      "id": "3OF524LVUUBHH3WSAXJORL5X",
+      "res_id": 1401,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.19727934095594618,
+      "error": null
+    },
+    "sentinel2_1401_2017": {
+      "id": "JKGOVDMBKH54XXGJNDC5OJC4",
+      "res_id": 1401,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6618189154730902,
+      "error": null
+    },
+    "sentinel2_1401_2020": {
+      "id": "AAME7NW6EWYE2YU3P2YKNK7A",
+      "res_id": 1401,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.9376732720269098,
+      "error": null
+    },
+    "sentinel2_1401_2023": {
+      "id": "4OUUT5QPPS3M4F5A7UFBP6IU",
+      "res_id": 1401,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7231239149305555,
+      "error": null
+    },
+    "climate_1401_2017": {
+      "id": "JQLZ734MM5XZ7EPDVP2GFXEL",
+      "res_id": 1401,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.020920075310601128,
+      "error": null
+    },
+    "sentinel1_31_2017": {
+      "id": "662HRCGNF4SJMLBV4ZYQ256Q",
+      "res_id": 31,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5627109781901042,
+      "error": null
+    },
+    "sentinel1_31_2020": {
+      "id": "PGONGW5WRCC3ECW2XWZGYPFA",
+      "res_id": 31,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.677372300889757,
+      "error": null
+    },
+    "sentinel1_31_2023": {
+      "id": "SIE2X46UXD5IKH5K2BIDJIRG",
+      "res_id": 31,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.48539557562934027,
+      "error": null
+    },
+    "sentinel2_31_2017": {
+      "id": "HSYED7AZP4K6LG2JMCF6VETJ",
+      "res_id": 31,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.4520060221354165,
+      "error": null
+    },
+    "sentinel2_31_2020": {
+      "id": "FKN34NO3DTE6RRMPQE2XYCVH",
+      "res_id": 31,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.089567599826389,
+      "error": null
+    },
+    "sentinel2_31_2023": {
+      "id": "J22NJOIQHLTPGX4TKIRVG56W",
+      "res_id": 31,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.8793687608506944,
+      "error": null
+    },
+    "climate_31_2017": {
+      "id": "QKOLFYF5DSOPGFF6NPLYK4RL",
+      "res_id": 31,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.022868904537624784,
+      "error": null
+    },
+    "sentinel1_341_2017": {
+      "id": "35OWMWMS7NPZQQT2ZYIOZUVE",
+      "res_id": 341,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.41359198676215275,
+      "error": null
+    },
+    "sentinel1_341_2020": {
+      "id": "BGC7BRDYVX7MEZY4KAFR6CEO",
+      "res_id": 341,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.7447555202907986,
+      "error": null
+    },
+    "sentinel1_341_2023": {
+      "id": "BJUM65BV7Q4H2MQMQP7JSBYB",
+      "res_id": 341,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.33641510009765624,
+      "error": null
+    },
+    "sentinel2_341_2017": {
+      "id": "KU5MRDCOLEZM2PLVWCWSE35E",
+      "res_id": 341,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.8093870035807291,
+      "error": null
+    },
+    "sentinel2_341_2020": {
+      "id": "3MHMFSJO5ANVEZUJOEPEG6XE",
+      "res_id": 341,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.8274742974175348,
+      "error": null
+    },
+    "sentinel2_341_2023": {
+      "id": "DGXGGY3L7SGR2F5VYB2DTVXU",
+      "res_id": 341,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6875084771050347,
+      "error": null
+    },
+    "climate_341_2017": {
+      "id": "MQIMIZMFRVXS37XPILENEF4W",
+      "res_id": 341,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.020431266360812717,
+      "error": null
+    },
+    "sentinel1_37_2017": {
+      "id": "R3R4DLUIZMGCLUKQOFXM3HHE",
+      "res_id": 37,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.070126681857639,
+      "error": null
+    },
+    "sentinel1_37_2020": {
+      "id": "WYU2OTDZRPGDZ4LUWBFYZZ3X",
+      "res_id": 37,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.7843630642361115,
+      "error": null
+    },
+    "sentinel1_37_2023": {
+      "id": "ZMT4C7OC2FN3IHHBWGXGM34U",
+      "res_id": 37,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.411637912326389,
+      "error": null
+    },
+    "sentinel2_37_2017": {
+      "id": "B7CETHDQZMLPFDMRHEURSPHM",
+      "res_id": 37,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.5495087348090277,
+      "error": null
+    },
+    "sentinel2_37_2020": {
+      "id": "TIE4IKKKB2RXZAVXCEP3TKK7",
+      "res_id": 37,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.4851209852430554,
+      "error": null
+    },
+    "sentinel2_37_2023": {
+      "id": "T2GZRXFZGI46KBKOVL4MS7GT",
+      "res_id": 37,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.96991455078125,
+      "error": null
+    },
+    "climate_37_2017": {
+      "id": "HTD7LKH5C5F7JBD4ZRJXSYNF",
+      "res_id": 37,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02462932374742296,
+      "error": null
+    },
+    "sentinel1_632_2017": {
+      "id": "FFAUWJ3HRK2NRUWEI2N72YD3",
+      "res_id": 632,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.09571478949652777,
+      "error": null
+    },
+    "sentinel1_632_2020": {
+      "id": "4EJAD4MEJL2OKZVRPYCYNLPS",
+      "res_id": 632,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.10702392578125,
+      "error": null
+    },
+    "sentinel1_632_2023": {
+      "id": "JRVNWBE5LTXJRTFOVS5FNLLB",
+      "res_id": 632,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.12372405158148872,
+      "error": null
+    },
+    "sentinel2_632_2017": {
+      "id": "CP3U2UF6VECVRHJKNPALJS75",
+      "res_id": 632,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5973065185546875,
+      "error": null
+    },
+    "sentinel2_632_2020": {
+      "id": "I2YEJUMNDYBC7QGCX3KGBPNG",
+      "res_id": 632,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.6768330213758681,
+      "error": null
+    },
+    "sentinel2_632_2023": {
+      "id": "7A5MBTOSGM4GRHDWQCK7L6QZ",
+      "res_id": 632,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.5327772352430555,
+      "error": null
+    },
+    "climate_632_2017": {
+      "id": "NNMIG2ZXSP7D22D6DIZYD7YU",
+      "res_id": 632,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02036144256591797,
+      "error": null
+    },
+    "sentinel1_688_2017": {
+      "id": "4QLQQ6DMELVHIXPO4MR7H2QQ",
+      "res_id": 688,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.7178767903645835,
+      "error": null
+    },
+    "sentinel1_688_2020": {
+      "id": "DEXZJSPBOQSHUCBJ7SR2JOQU",
+      "res_id": 688,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 2.629785427517361,
+      "error": null
+    },
+    "sentinel1_688_2023": {
+      "id": "G7VDSYEE23P2WXNLW2HAJNLE",
+      "res_id": 688,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.332832980685764,
+      "error": null
+    },
+    "sentinel2_688_2017": {
+      "id": "5QEXK5DUZH7X5ASI6OGCX5YJ",
+      "res_id": 688,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.4083141072591146,
+      "error": null
+    },
+    "sentinel2_688_2020": {
+      "id": "PNCLXNPRRXXLNGYU2UYJSUDN",
+      "res_id": 688,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.1553477647569443,
+      "error": null
+    },
+    "sentinel2_688_2023": {
+      "id": "HKXBBWACMVAVIKLPFB6MODP3",
+      "res_id": 688,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.4154671223958333,
+      "error": null
+    },
+    "climate_688_2017": {
+      "id": "QTE7PDXVKQC2GKQAOMKOMMTL",
+      "res_id": 688,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02723515404595269,
+      "error": null
+    },
+    "sentinel1_1186_2017": {
+      "id": "GJJHF2IWQD2Z43N6C7EMRHUP",
+      "res_id": 1186,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.9528955078125,
+      "error": null
+    },
+    "sentinel1_1186_2020": {
+      "id": "SLJDWGCZORPLIRXNR2VPPG2V",
+      "res_id": 1186,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.6724400499131944,
+      "error": null
+    },
+    "sentinel1_1186_2023": {
+      "id": "T5TPXS5W4MZ6KEARNJLXARDM",
+      "res_id": 1186,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 1.834784884982639,
+      "error": null
+    },
+    "sentinel2_1186_2017": {
+      "id": "CIYJWVVYX4HWUPKOGGEEMCKY",
+      "res_id": 1186,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.402432183159722,
+      "error": null
+    },
+    "sentinel2_1186_2020": {
+      "id": "ATC3BERHPMB26BILXGVSZ5OW",
+      "res_id": 1186,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 5.3990662977430555,
+      "error": null
+    },
+    "sentinel2_1186_2023": {
+      "id": "WACY62RJRERAA2PFSE5T3HXD",
+      "res_id": 1186,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 4.9758740234375,
+      "error": null
+    },
+    "climate_1186_2017": {
+      "id": "DQGHVIZZCSY44GP6MENJL4QU",
+      "res_id": 1186,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.021135758293999565,
+      "error": null
+    },
+    "sentinel1_791_2017": {
+      "id": "CMAFGAQ7CFCJCMXYYHXO6DDE",
+      "res_id": 791,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.06297942691379123,
+      "error": null
+    },
+    "sentinel1_791_2020": {
+      "id": "XXDJ7ASDSMPY47527STD6HS3",
+      "res_id": 791,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.1629331800672743,
+      "error": null
+    },
+    "sentinel1_791_2023": {
+      "id": "SHIEHW66GZZBZCMA32MSJULZ",
+      "res_id": 791,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.23254399617513022,
+      "error": null
+    },
+    "sentinel2_791_2017": {
+      "id": "DG3DCD7MLQKUFVG45NG6E43R",
+      "res_id": 791,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.31467380099826386,
+      "error": null
+    },
+    "sentinel2_791_2020": {
+      "id": "TFH52YXBC3WFHN7G4WWQ3QO2",
+      "res_id": 791,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.42666632758246525,
+      "error": null
+    },
+    "sentinel2_791_2023": {
+      "id": "2ZDRAHHJLIOSUXUFL4GAC4HE",
+      "res_id": 791,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.3726507229275174,
+      "error": null
+    },
+    "climate_791_2017": {
+      "id": "GRRPS5F5H65CPMQ3QX5O22F2",
+      "res_id": 791,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.02506427764892578,
+      "error": null
+    },
+    "sentinel1_1328_2017": {
+      "id": "NOOADKUGQURA57WUYAW7BD5W",
+      "res_id": 1328,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.12704555087619357,
+      "error": null
+    },
+    "sentinel1_1328_2020": {
+      "id": "P3UVPHYPF7PGRI7UPR3PPQVE",
+      "res_id": 1328,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.08803662618001303,
+      "error": null
+    },
+    "sentinel1_1328_2023": {
+      "id": "6AGWSQRADJ7SEVYKSLI7XJ5D",
+      "res_id": 1328,
+      "source": "sentinel1",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.060232577853732636,
+      "error": null
+    },
+    "sentinel2_1328_2017": {
+      "id": "XKOR4RY25ULBQKKSDC4GLF7V",
+      "res_id": 1328,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.1504345703125,
+      "error": null
+    },
+    "sentinel2_1328_2020": {
+      "id": "VRJMQ67VFILKGUUYY5TKYXME",
+      "res_id": 1328,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 4.358833821614583,
+      "error": null
+    },
+    "sentinel2_1328_2023": {
+      "id": "744XEITCACGPBP33RK2RYIVM",
+      "res_id": 1328,
+      "source": "sentinel2",
+      "state": "SUCCEEDED",
+      "eecu_hours": 3.224067654079861,
+      "error": null
+    },
+    "climate_1328_2017": {
+      "id": "B4NX7PHJUEVFSUO4PTXXKLEE",
+      "res_id": 1328,
+      "source": "climate",
+      "state": "SUCCEEDED",
+      "eecu_hours": 0.024096512264675563,
+      "error": null
     }
   }
 }

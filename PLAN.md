@@ -171,11 +171,12 @@ Real-time estimation, where only pre-gap readings exist, is a different task and
 | **M4** | M1 + climate + Sentinel-1/2 water area | Whether satellite data adds value beyond M2 |
 
 All models use LightGBM, the same tuning budget and the same splits. The rules below were set before any satellite model was scored:
-* **Search:** 24 random settings, the same for every model, listed in `configs/experiment.yaml`. They include which baseline the model corrects, B0b or B0c, because linear interpolation did better in 2023.
+* **Search:** 24 settings, the same for every model, listed in `configs/experiment.yaml`. They include which baseline the model corrects, B0b or B0c, because linear interpolation did better in 2023.
 * **Choice:** the setting and number of trees with the lowest mean log RMSE per reservoir at 90 days in 2023. The headline result still uses the median skill below.
 * **Weights:** every reservoir and gap length counts equally in training, so long gaps do not dominate.
 * **Level change after the gap:** often blank in 2023 but rarely in training. M1 alone decides whether all four models keep it.
 * **Final models:** average of 5 random seeds.
+* **Two rounds:** in round 1 the best settings were at the limits of 63 leaves and 1,000 trees. Round 2 allows 255 leaves and 3,000 trees and is the last, whatever it shows. This was decided after seeing round 1's scores for all four models.
 
 Satellite features include the nearest valid observation before *and* after each date, its age in days, and which sensor it came from.
 
@@ -252,7 +253,8 @@ ReservoirWatch/
 │   ├── export_pilot.py          # DONE: pilot and cohort exports
 │   ├── check_pilot.py           # DONE: go/no-go check
 │   ├── make_features.py         # DONE: builds training and validation features
-│   ├── train_ablation.py        # Tunes on 2023; the final test is still to come
+│   ├── train_ablation.py        # DONE: tunes M1-M4 on 2023
+│   ├── final_test.py            # DONE: final test, rehearsed on 2023
 │   └── gee_cost_check.py        # DONE: Earth Engine cost benchmark
 ├── src/
 │   ├── config.py                # DONE: reads experiment.yaml
@@ -280,7 +282,8 @@ ReservoirWatch/
     ├── test_select_cohort.py    # DONE: cohort selection tests
     ├── test_leakage.py          # DONE: leakage tests
     ├── test_satellite_features.py  # DONE: blank satellite values
-    └── test_ablation.py         # DONE: scoring and training tests
+    ├── test_ablation.py         # DONE: scoring and training tests
+    └── test_final_test.py       # DONE: safeguards of the final test
 ```
 
 Raw data, including the 300 MB GROWL archive, stays out of version control.
@@ -314,7 +317,8 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 * [x] Run `make_features.py` on all 60 reservoirs.
 
 ### Week 3: Ablation
-* [ ] Tune on 2023, then fix the reference method and all settings.
+* [x] Tune on 2023, then fix the reference method (M2) and all settings, in `configs/final_models.json`.
+* [x] Rehearse the final test on 2023 with `final_test.py`.
 * [ ] Run M1–M4 once on the temporal test set, then on the new-reservoir split.
 * [ ] Compute skill scores and confidence intervals.
 

@@ -4,10 +4,14 @@
 
 Needs data/GROWL_Timeseries.zip and the export folders in data/. Writes data/features/train.pkl
 and data/features/validate.pkl. The test period is not loaded.
+
+For the final test only, --open-test reads the 2024-2025 gauge data and writes test.pkl instead.
 """
 
+import argparse
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -26,11 +30,11 @@ OUTPUT_DIR = ROOT / "data" / "features"
 BASELINES = ["persistence", "linear", "seasonal"]
 
 
-def build_reservoir(info):
-    level = load_level(info["res_id"])
+def build_reservoir(info, splits=("train", "validate")):
+    level = load_level(info["res_id"], last_day=CONFIG["periods"][splits[-1]][1])
     builder = ReservoirFeatures(level, *load_reservoir(info["res_id"]), info)
     parts = []
-    for number, gap in enumerate(make_gaps(level, info["res_id"]).itertuples()):
+    for number, gap in enumerate(make_gaps(level, info["res_id"], splits).itertuples()):
         rows = builder.build(gap)
         if gap.split == "train":
             step = CONFIG["train_day_step"]
@@ -40,6 +44,9 @@ def build_reservoir(info):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--open-test", action="store_true", help="build the test period only")
+    splits = ("test",) if parser.parse_args().open_test else ("train", "validate")
     cohort = pd.read_csv(ROOT / "data" / "cohort_reservoirs.csv")
     ready = cohort.res_id.map(is_exported)
     if not ready.all():
@@ -48,8 +55,9 @@ def main():
     if not ready.any():
         sys.exit("Nothing to build.")
 
+    infos = cohort[ready].to_dict("records")
     with ProcessPoolExecutor(4) as pool:
-        table = pd.concat(pool.map(build_reservoir, cohort[ready].to_dict("records")))
+        table = pd.concat(pool.map(partial(build_reservoir, splits=splits), infos))
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     for split, rows in table.groupby("split"):
         rows.reset_index(drop=True).to_pickle(OUTPUT_DIR / f"{split}.pkl")
@@ -64,6 +72,8 @@ def main():
     print("\nShare of values missing")
     print(missing[missing.max(axis=1) > 0].round(3).to_string())
 
+    if splits == ("test",):
+        return  # Errors on the test period come only from final_test.py.
     # Error per reservoir, then the median, as in PLAN.md.
     valid = table[table["split"] == "validate"]
     squared = valid[BASELINES].sub(valid["level"], axis=0) ** 2

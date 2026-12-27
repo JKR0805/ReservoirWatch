@@ -2,9 +2,11 @@
 
     python scripts/train_ablation.py pack            # data/features/*.pkl to portable *.npz
     python scripts/train_ablation.py time            # time the slowest settings
-    python scripts/train_ablation.py tune            # search settings, then score on 2023
+    python scripts/train_ablation.py tune            # search each model's settings on 2023
+    python scripts/train_ablation.py compare         # score all methods on 2023
 
---data and --out change the folders. The tables are small enough for a free cloud CPU machine.
+--data and --out change the folders. tune takes --models, so each model can
+run on its own machine.
 """
 
 import argparse
@@ -22,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import CONFIG  # noqa: E402
 from src.evaluation.metrics import basin_bootstrap, reservoir_scores, skill  # noqa: E402
+from src.features.build_features import MODELS  # noqa: E402
 from src.models import ablation  # noqa: E402
 
 BASELINES = ["persistence", "linear", "seasonal"]
@@ -67,28 +70,26 @@ def time_slowest(train, validate, threads):
     }
 
 
-def run_tuning(train, validate, threads, out):
-    # M1 alone decides whether every model keeps the two columns that are often blank in 2023.
-    trials = [ablation.tune("M1", train, validate, threads, keep) for keep in (True, False)]
-    keep = bool(trials[0]["score"].min() <= trials[1]["score"].min())
-    trials += [ablation.tune(m, train, validate, threads, keep) for m in ("M2", "M3", "M4")]
-    trials = pd.concat(trials, ignore_index=True)
-    trials.to_csv(out / "tuning.csv", index=False)
+def tune_model(model, train, validate, threads, out):
+    """Search one model's settings, then average its final seeds. Saves files for compare."""
+    trials = ablation.tune(model, train, validate, threads)
+    best = trials.loc[trials["score"].idxmin()]
+    settings = {name: best[name] for name in CONFIG["tuning"]["space"]}
+    settings = {k: v.item() if hasattr(v, "item") else v for k, v in settings.items()}
+    features, trees, runs = ablation.feature_names(model), int(best["trees"]), []
+    for seed in range(CONFIG["tuning"]["final_seeds"]):
+        booster = ablation.fit(train, features, settings, trees, CONFIG["seed"] + seed, threads)
+        runs.append(ablation.predict(booster, validate, features, settings["base"]))
+    trials.to_csv(out / f"tuning_{model}.csv", index=False)
+    np.save(out / f"predictions_{model}.npy", np.mean(runs, axis=0))
+    (out / f"chosen_{model}.json").write_text(json.dumps({**settings, "trees": trees}))
 
-    predictions, chosen = {name: validate[name].to_numpy(float) for name in BASELINES}, {}
-    kept = trials[trials["keep_change_after"] == keep]
-    for model, group in kept.groupby("model"):
-        best = group.loc[group["score"].idxmin()]
-        settings = {name: best[name] for name in CONFIG["tuning"]["space"]}
-        settings = {k: v.item() if hasattr(v, "item") else v for k, v in settings.items()}
-        features, trees = ablation.feature_names(model, keep), int(best["trees"])
-        runs = []
-        for seed in range(CONFIG["tuning"]["final_seeds"]):
-            booster = ablation.fit(train, features, settings, trees, CONFIG["seed"] + seed, threads)
-            runs.append(ablation.predict(booster, validate, features, settings["base"]))
-        predictions[model] = np.mean(runs, axis=0)
-        chosen[model] = {**settings, "trees": trees}
 
+def compare(validate, out):
+    """Score every method on 2023 from the files of tune_model."""
+    predictions = {name: validate[name].to_numpy(float) for name in BASELINES}
+    predictions |= {model: np.load(out / f"predictions_{model}.npy") for model in MODELS}
+    chosen = {m: json.loads((out / f"chosen_{m}.json").read_text()) for m in MODELS}
     scores = pd.concat(
         {name: reservoir_scores(validate, p) for name, p in predictions.items()}, names=["method"]
     )
@@ -96,7 +97,7 @@ def run_tuning(train, validate, threads, out):
     medians = scores["rmse"].groupby(["method", "gap_length"]).median().unstack()
     candidates = [*BASELINES, "M1", "M2"]
     reference = medians.loc[candidates, PRIMARY].idxmin()
-    summary = {"keep_change_after": keep, "settings": chosen, "reference": reference}
+    summary = {"settings": chosen, "reference": reference}
     (out / "chosen.json").write_text(json.dumps(summary, indent=2))
     print("\nMedian RMSE on 2023\n", medians.round(4).to_string())
     print("\nReference method:", reference)
@@ -115,7 +116,8 @@ def run_tuning(train, validate, threads, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["pack", "time", "tune"])
+    parser.add_argument("command", choices=["pack", "time", "tune", "compare"])
+    parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--data", type=Path, default=ROOT / "data" / "features")
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "results")
     parser.add_argument("--threads", type=int, default=4)
@@ -128,8 +130,11 @@ def main():
         result = time_slowest(train, validate, args.threads)
         (args.out / "timing.json").write_text(json.dumps(result))
         print(result)
-    else:
-        run_tuning(train, validate, args.threads, args.out)
+    if args.command == "tune":
+        for model in args.models:
+            tune_model(model, train, validate, args.threads, args.out)
+    if args.command == "compare":
+        compare(validate, args.out)
 
 
 if __name__ == "__main__":

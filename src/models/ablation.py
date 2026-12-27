@@ -51,10 +51,10 @@ def equal_weights(rows):
 
 
 def sample_settings():
-    """The random settings that every model tries. No duplicates."""
+    """The settings that every model tries: first_trials, then random ones. No duplicates."""
     space = TUNING["space"]
     rng = np.random.default_rng(CONFIG["seed"])
-    trials = []
+    trials = [dict(trial) for trial in TUNING["first_trials"]]
     while len(trials) < TUNING["trials"]:
         trial = {name: options[rng.integers(len(options))] for name, options in space.items()}
         if trial not in trials:
@@ -62,7 +62,7 @@ def sample_settings():
     return trials
 
 
-def feature_names(model, keep_change_after=True):
+def feature_names(model, keep_change_after=TUNING["keep_change_after"]):
     return [name for name in MODELS[model] if keep_change_after or name not in CHANGE_AFTER]
 
 
@@ -116,16 +116,16 @@ def score_by_trees(booster, rows, features, base):
     return scores
 
 
-def tune(model, train, validate, threads, keep_change_after=True):
+def tune(model, train, validate, threads):
     """Best score of every trial, on 2023."""
-    features, results = feature_names(model, keep_change_after), []
+    features, results = feature_names(model), []
     for number, settings in enumerate(sample_settings()):
         booster = fit(train, features, settings, TUNING["max_trees"], CONFIG["seed"], threads)
         scores = score_by_trees(booster, validate, features, settings["base"])
         trees = min(scores, key=scores.get)
         results.append(
             {
-                "model": model, "keep_change_after": keep_change_after, "trial": number,
+                "model": model, "trial": number,
                 **settings, "trees": trees, "score": scores[trees],
             }
         )

@@ -30,7 +30,7 @@ Error reduction of M4 against M2, compared reservoir by reservoir (median and 95
 | **90 days (headline)** | **10% (3% to 15%)** | 7% (−1% to 13%) |
 | 180 days | 17% (11% to 26%) | 15% (8% to 24%) |
 
-The headline comparison, the reference method and the rule for calling it a success were [committed](https://github.com/JKR0805/ReservoirWatch/commit/c9e4a72) before the models were scored on the test period. In unseen basins, the 90-day result is inconclusive because its interval includes zero.
+The headline comparison, the reference method and the rule for calling it a success were [committed](https://github.com/JKR0805/ReservoirWatch/commit/bfdac7a) before the models were scored on the test period. In unseen basins, the 90-day result is inconclusive because its interval includes zero.
 
 ## Where it helps, and where it doesn't
 

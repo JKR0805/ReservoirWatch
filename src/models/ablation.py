@@ -80,9 +80,9 @@ def fit(rows, features, settings, trees, seed, threads):
         params={"verbosity": -1},
     )
     params = {
+        "alpha": 0.5,  # For huber: errors above half a standard deviation count less.
         **settings,
         "learning_rate": TUNING["learning_rate"],
-        "alpha": 0.5,  # Used by huber only: errors above half a standard deviation count less.
         "bagging_fraction": 0.7,
         "bagging_freq": 1,
         "seed": seed,

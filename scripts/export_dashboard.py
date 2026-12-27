@@ -2,7 +2,7 @@
 
     python scripts/export_dashboard.py
 
-Run after final_test.py. The page only shows saved predictions; nothing is computed online.
+Run after final_test.py and prediction_intervals.py. The page only shows saved predictions; nothing is computed online.
 Gauge levels come from GROWL (CC BY 4.0), which the page credits.
 """
 
@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 import final_test  # noqa: E402
+import prediction_intervals  # noqa: E402
 from src.config import CONFIG  # noqa: E402
 from src.data.growl_loader import load_level  # noqa: E402
 from src.data.satellite import load_reservoir  # noqa: E402
@@ -26,6 +27,7 @@ from src.models.ablation import group_rmse  # noqa: E402
 
 OUT = ROOT / "docs" / "data"
 METHODS = ["linear", "M2", "M4"]
+RANGE = ["low", "high"]  # Ends of the 90% range around M4.
 NAMES = {  # Gauge names that no rule tidies.
     377: "Priest Lake at Outlet near Coolin, ID",
     1451: "Lake Tuscaloosa near Tuscaloosa, AL",
@@ -62,11 +64,13 @@ def outages(rows, digits):
         days = pd.date_range(start, periods=int(gap["gap_length"].iloc[0]))
         gap = gap.set_index("date")
         metres = {
-            m: gap[m] * gap["level_std"] + gap["level_mean"] for m in [*METHODS, "level"]
+            m: gap[m] * gap["level_std"] + gap["level_mean"] for m in [*METHODS, *RANGE, "level"]
         }
         entry = {"start": f"{start:%Y-%m-%d}"}
-        for m in METHODS:
+        for m in [*METHODS, *RANGE]:
             entry[m] = numbers(metres[m].reindex(days), digits)
+        inside = gap["level"].between(gap["low"], gap["high"])
+        entry["inside"] = [int(inside.sum()), len(gap)]  # Counted before rounding.
         entry["rmse"] = {
             m: round(float(np.sqrt(((metres[m] - metres["level"]) ** 2).mean())), 4)
             for m in METHODS
@@ -84,6 +88,7 @@ def main():
     table, cohort = final_test.load("test"), final_test.cohort_info()
     for model in ("M2", "M4"):
         table[model] = np.load(final_test.RESULTS / "test" / f"temporal_{model}.npy")
+    _, table["low"], table["high"] = prediction_intervals.final_ranges("test", "temporal")
     gain = skill(group_rmse(table, table["M4"]), group_rmse(table, table["M2"]))
     index = []
     for res_id, info in cohort.iterrows():

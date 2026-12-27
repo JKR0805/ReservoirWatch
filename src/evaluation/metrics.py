@@ -55,13 +55,13 @@ def skill(rmse, reference):
     return 1 - rmse / reference
 
 
-def basin_bootstrap(values, basins, samples, seed):
-    """95% interval of the median, drawing whole river basins with replacement."""
+def basin_bootstrap(values, basins, samples, seed, statistic=np.median):
+    """95% interval of the median, or another statistic, drawing whole river basins with replacement."""
     basins = basins.reindex(values.index)
     if basins.isna().any():
         raise ValueError("some reservoirs have no basin")
     groups = [group.to_numpy() for _, group in values.groupby(basins)]
     rng = np.random.default_rng(seed)
     draws = rng.integers(len(groups), size=(samples, len(groups)))
-    medians = [np.median(np.concatenate([groups[i] for i in draw])) for draw in draws]
-    return tuple(np.quantile(medians, [0.025, 0.975]))
+    results = [statistic(np.concatenate([groups[i] for i in draw])) for draw in draws]
+    return tuple(np.quantile(results, [0.025, 0.975]))

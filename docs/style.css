@@ -10,6 +10,7 @@
   --page: #dfe9ec; --surface: #ffffff; --ink: #142a35; --quiet: #50646e;
   --grid: #e4eaec; --axis: #b9c6cb; --outage: #eef3f5; --control: #ffffff; --control-line: #8ba0a9;
   --gauge: #142a35; --board: #ffffff;
+  --band: color-mix(in srgb, var(--M4) 30%, transparent);
   --linear: #00b894; --M2: #f47230; --M4: #257de0; --optical: #f2a600; --radar: #6a4ce2;
 }
 @media (prefers-color-scheme: dark) {
@@ -62,6 +63,7 @@ select { height: 44px; padding: 0 12px; width: 100%; border: 1px solid var(--con
 
 .result { margin-top: 20px; min-height: 148px; border-top: 1px solid var(--grid); padding-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px 32px; align-items: start; }
 .result p { font-size: 1.12rem; max-width: 44ch; }
+.words { display: grid; gap: 10px; }
 .errors { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; font-size: 0.95rem; margin: 0; }
 .errors dt { white-space: nowrap; }
 .errors dd { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }

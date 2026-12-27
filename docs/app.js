@@ -6,6 +6,7 @@ const METHODS = {
   M2: "Gauge + weather",
   M4: "Gauge + weather + satellite",
 };
+const RANGE = "Likely range with satellite data";
 const START = { id: 257, length: "90", outage: 5 }; // Pine Flat Dam, a clear example.
 const el = (id) => document.getElementById(id);
 const css = (name) => `var(--${name})`;
@@ -55,6 +56,18 @@ function linePath(points) {
   return path;
 }
 
+/** Closed SVG shapes between two lines, one for each run of days without missing values. */
+function bandPath(points) {
+  const runs = [[]];
+  for (const point of points) {
+    if (point[1] === null) runs.push([]);
+    else runs[runs.length - 1].push(point);
+  }
+  const place = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+  return runs.filter((run) => run.length > 1).map((run) =>
+    `M${[...run.map(([x, low]) => place(x, low)), ...run.reverse().map(([x, , high]) => place(x, high))].join("L")}Z`).join("");
+}
+
 /** The outage on screen, its surroundings and every series by day. */
 function view() {
   const outage = data.outages[state.length][state.outage];
@@ -66,7 +79,7 @@ function view() {
   for (let time = from; time <= to; time += DAY) {
     const inside = time >= start && time <= end, spot = Math.round((time - start) / DAY);
     const row = { time, inside, level: data.level[Math.round((time - first) / DAY)] };
-    for (const name of Object.keys(METHODS)) row[name] = inside ? outage[name][spot] : null;
+    for (const name of [...Object.keys(METHODS), "low", "high"]) row[name] = inside ? outage[name][spot] : null;
     days.push(row);
   }
   return { outage, start, end, from, to, days };
@@ -123,7 +136,7 @@ function drawLevel(v) {
   const height = box.width < 560 ? 320 : 400, top = 8, bottom = height - 28;
   const svg = make("svg", { viewBox: `0 0 ${box.width} ${height}`, height, role: "img", tabindex: 0,
     "aria-label": "Water level before, during and after the outage. Use the left and right arrow keys to read values." });
-  const all = v.days.flatMap((d) => [d.level, d.linear, d.M2, d.M4]).filter((n) => n !== null);
+  const all = v.days.flatMap((d) => [d.level, d.linear, d.M2, d.M4, d.low, d.high]).filter((n) => n !== null);
   const least = Math.min(...all), most = Math.max(...all), pad = Math.max((most - least) * 0.08, 0.02);
   const low = least - pad, high = most + pad;
   const x = scaleX(v, box), y = (value) => bottom - ((value - low) / (high - low)) * (bottom - top);
@@ -136,6 +149,8 @@ function drawLevel(v) {
     make("path", { d: linePath(points), fill: "none", stroke: css(color), "stroke-width": 2,
       "stroke-linejoin": "round", "stroke-linecap": "round", ...extra }, svg);
   const inside = v.days.filter((d) => d.inside);
+  make("path", { d: bandPath(inside.map((d) => [x(d.time), d.low === null ? null : y(d.low), d.high === null ? null : y(d.high)])),
+    fill: css("M4"), "fill-opacity": 0.2 }, svg);
   for (const name of Object.keys(METHODS)) line(inside.map((d) => [x(d.time), d[name] === null ? null : y(d[name])]), name);
   const level = (keep) => v.days.map((d) => [x(d.time), d.level === null || !keep(d) ? null : y(d.level)]);
   line(level((d) => !d.inside), "ink", { "stroke-width": 2.5 });
@@ -210,6 +225,7 @@ function addCrosshair(v, chart, passes) {
     hair.setAttribute("visibility", "visible");
     const rows = [[day.inside && !state.revealed ? "hidden" : show(day.level), "Gauge", "ink"]];
     if (day.inside) for (const [name, label] of Object.entries(METHODS)) if (day[name] !== null) rows.push([show(day[name]), label, name]);
+    if (day.low !== null) rows.push([`${day.low} to ${day.high} m`, RANGE, "band"]);
     for (const p of passes) if (p.time === day.time) rows.push([`${p.area} km²`, p.sensor === "radar" ? "Radar water area" : "Optical water area", p.sensor]);
     const place = svg.getBoundingClientRect();
     showTip(rows, longDate(day.time), clientX ?? place.left + (x(day.time) / box.width) * place.width, clientY ?? place.top + 120);
@@ -244,7 +260,11 @@ function drawResult(v) {
     : change > 0
       ? `Satellite data cut the error by ${percent(change)} in this outage, from ${metres(M2)} to ${metres(M4)}.`
       : `Satellite data made this one worse: the error rose by ${percent(change)}, from ${metres(M2)} to ${metres(M4)}.`;
-  html("p", box, verdict);
+  const words = html("div", box, undefined, "words");
+  html("p", words, verdict);
+  const [held, days] = v.outage.inside;
+  const inside = held === days ? `all ${days}` : held === 0 ? `none of the ${days}` : `${held} of ${days}`;
+  html("p", words, `The gauge stayed inside the likely range on ${inside} days with a reading.`);
   const list = html("dl", box, undefined, "errors"), most = Math.max(...Object.values(v.outage.rmse));
   for (const [name, label] of Object.entries(METHODS)) {
     html("dt", list, label);
@@ -259,13 +279,14 @@ function drawResult(v) {
 
 function drawTable(v) {
   const table = el("values"), head = html("tr", html("thead"));
-  for (const label of ["Date", "Gauge, m", ...Object.values(METHODS).map((m) => `${m}, m`)]) html("th", head, label).scope = "col";
+  for (const label of ["Date", "Gauge, m", ...Object.values(METHODS).map((m) => `${m}, m`), `${RANGE}, m`]) html("th", head, label).scope = "col";
   const body = html("tbody");
   for (const day of v.days.filter((d) => d.inside)) {
     const row = html("tr", body);
     html("td", row, shortDate(day.time));
     html("td", row, state.revealed ? day.level ?? "–" : "hidden");
     for (const name of Object.keys(METHODS)) html("td", row, day[name] ?? "–");
+    html("td", row, day.low === null ? "–" : `${day.low} to ${day.high}`);
   }
   table.replaceChildren(head.parentNode, body);
 }
@@ -278,6 +299,9 @@ function drawLegend() {
     item.append(label);
     return item;
   }));
+  const range = html("li", el("legend")), key = make("svg", { width: 20, height: 12, "aria-hidden": "true" }, range);
+  make("rect", { width: 20, height: 12, rx: 2, fill: css("M4"), "fill-opacity": 0.2 }, key);
+  range.append(RANGE);
 }
 
 function drawGains() {

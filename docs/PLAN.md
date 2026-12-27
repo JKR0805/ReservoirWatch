@@ -235,6 +235,16 @@ Does radar add anything beyond optical data, and the other way round? This was p
 * **Reading the results:** same skill score and interval as above, with 90 days first. If the interval includes zero, the result is inconclusive, not proof that a sensor adds nothing.
 * **Result:** at 90 days on the temporal split, M4 against M4_radar has a median skill of 0.042 (0.004 to 0.074), so optical data improved on radar alone. M4 against M4_optical is 0.023 (−0.038 to 0.066), so radar's extra value is inconclusive. In 2023 it was the other way round at 90 days, so which sensor matters more there is not settled. Details are in README.md.
 
+### Prediction intervals (after the final test)
+Give M4 a range that should hold 90% of the hidden readings. Like the sensor comparison, this came after the final test, so it is **exploratory**. The rules below were written before any range was scored on 2024–2025. M4's own estimates do not change.
+
+* **Models:** two LightGBM models with M4's inputs and settings, but a quantile loss, predict the 5% and 95% levels. Only the number of trees is chosen again, on 2023.
+* **Calibration:** quantile models alone can be too narrow or too wide, so 2023 decides how far to move the ends, separately for each gap length and with every reservoir counting equally. Three versions compete: a fixed width around M4, moving both ends by the same amount, and moving them in proportion to the width. The lowest interval score at 90 days on 2023 wins, with each reservoir calibrated on other river basins.
+* **Test:** share of readings inside the range in 2024–2025, averaged over reservoirs, with a 95% interval from resampling basins. Report every gap length, both splits, the width, and how many reservoirs fall below 80%. The fixed width is always reported for comparison.
+* **Reading the results:** the headline is the average share at 90 days on the temporal split. If its interval excludes 90%, the ranges are too narrow or too wide, and the README says so. Nothing is recalibrated after seeing 2024–2025. The chosen version is called better than the fixed width only if its interval score is lower there too.
+* **What it does not promise:** 90% is an average over reservoirs. A single reservoir or outage can do much worse, because days in one outage tend to miss together. 2023 also chose M4's settings, so the ranges may be slightly too narrow.
+* **Result:** at 90 days on the temporal split the ranges held 91.9% of readings (90.2% to 93.3%), so they are slightly too wide. Moving the ends in proportion to the width won on 2023, and its interval score was also better than the fixed width on 2024–2025. Details are in README.md.
+
 ### Stretch: separate SWOT study
 SWOT cannot be part of the main ablation. Its science orbit began in August 2023, after the 2017–2022 training period, so the models could never learn from it.
 
@@ -264,6 +274,7 @@ ReservoirWatch/
 │   ├── train_ablation.py        # DONE: tunes M1-M4 on 2023
 │   ├── final_test.py            # DONE: final test, rehearsed on 2023
 │   ├── sensor_comparison.py     # DONE: radar against optical, after the final test
+│   ├── prediction_intervals.py  # DONE: 90% ranges around M4, after the final test
 │   ├── error_analysis.py        # DONE: breakdowns, SHAP and charts
 │   ├── export_dashboard.py      # DONE: data for the web page
 │   └── gee_cost_check.py        # DONE: Earth Engine cost benchmark
@@ -279,6 +290,7 @@ ReservoirWatch/
 │   │   └── build_features.py    # DONE: features computed after masking
 │   ├── models/
 │   │   ├── baselines.py         # DONE: B0a-B0c
+│   │   ├── intervals.py         # DONE: calibration and scores of the ranges
 │   │   └── ablation.py          # DONE: M1-M4 settings, weights, training
 │   └── evaluation/
 │       └── metrics.py           # DONE: errors, skill score, clustered bootstrap
@@ -296,6 +308,7 @@ ReservoirWatch/
     ├── test_ablation.py         # DONE: scoring and training tests
     ├── test_final_test.py       # DONE: safeguards of the final test
     ├── test_sensor_comparison.py   # DONE: sensor models and radar-only features
+    ├── test_intervals.py        # DONE: range calibration and scores
     ├── test_error_analysis.py   # DONE: breakdown tests
     └── test_export_dashboard.py # DONE: page data matches the results
 ```
@@ -340,6 +353,7 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 * [x] Break errors down by dam purpose, cloud cover, shoreline slope and gap length with `error_analysis.py`. Slope is measured as the change in water area per metre of level.
 * [x] Compare SHAP importance for M2 and M4.
 * [x] Compare radar and optical data with `sensor_comparison.py`, after the final test.
+* [x] Add 90% prediction ranges with `prediction_intervals.py`, and show them on the web page.
 * [x] Write the README, led by one chart of error against gap length with confidence intervals.
 * [x] Build a small dashboard in `docs/`: pick a reservoir and an outage, compare M2, M4 and linear interpolation. It is a static page of saved predictions, so it needs no server.
 * [x] Publish it with GitHub Pages: https://jkr0805.github.io/ReservoirWatch/

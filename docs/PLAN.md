@@ -241,7 +241,6 @@ SWOT cannot be part of the main ablation. Its science orbit began in August 2023
 ```text
 ReservoirWatch/
 ├── README.md                    # Question, headline chart, results, limitations
-├── PLAN.md                      # This plan
 ├── requirements.txt             # Dependencies
 ├── configs/
 │   └── experiment.yaml          # Periods, gap lengths, seed; hyperparameters to come
@@ -278,6 +277,7 @@ ReservoirWatch/
 │   ├── 01_eda_growl.ipynb
 │   └── 02_results_viz.ipynb
 ├── docs/                        # DONE: web page, served by GitHub Pages
+│   └── PLAN.md                  # This plan
 └── tests/
     ├── test_gee_extract.py      # DONE: radar cleanup tests
     ├── test_select_cohort.py    # DONE: cohort selection tests
@@ -330,7 +330,7 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 * [x] Compare SHAP importance for M2 and M4.
 * [x] Write the README, led by one chart of error against gap length with confidence intervals.
 * [x] Build a small dashboard in `docs/`: pick a reservoir and an outage, compare M2, M4 and linear interpolation. It is a static page of saved predictions, so it needs no server.
-* [ ] Publish it with GitHub Pages.
+* [x] Publish it with GitHub Pages: https://jkr0805.github.io/ReservoirWatch/
 
 **If time runs short,** cut the dashboard before cutting confidence intervals or leakage tests. Start stretch work only when the core is finished.
 

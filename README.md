@@ -102,7 +102,7 @@ python scripts/export_dashboard.py
 python -m http.server --directory docs
 ```
 
-The chosen model settings are in [configs/final_models.json](configs/final_models.json). To repeat the tuning, use `scripts/train_ablation.py`. The full design, with the reasoning behind each choice, is in [PLAN.md](PLAN.md).
+The chosen model settings are in [configs/final_models.json](configs/final_models.json). To repeat the tuning, use `scripts/train_ablation.py`. The full design, with the reasoning behind each choice, is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Data
 

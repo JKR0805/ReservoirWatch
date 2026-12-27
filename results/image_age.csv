@@ -1,0 +1,4 @@
+nearest_clear_image,share_of_days,reservoirs,median_skill,low,high
+0-5 days,0.7044,60,0.081,0.0107,0.1214
+6-15 days,0.1938,60,0.0412,0.0011,0.1116
+over 15 days,0.1018,46,-0.1101,-0.1766,0.04

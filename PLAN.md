@@ -242,7 +242,7 @@ SWOT cannot be part of the main ablation. Its science orbit began in August 2023
 ReservoirWatch/
 ├── README.md                    # Question, headline chart, results, limitations
 ├── PLAN.md                      # This plan
-├── pyproject.toml               # Dependencies
+├── requirements.txt             # Dependencies
 ├── configs/
 │   └── experiment.yaml          # Periods, gap lengths, seed; hyperparameters to come
 ├── scripts/
@@ -255,6 +255,7 @@ ReservoirWatch/
 │   ├── make_features.py         # DONE: builds training and validation features
 │   ├── train_ablation.py        # DONE: tunes M1-M4 on 2023
 │   ├── final_test.py            # DONE: final test, rehearsed on 2023
+│   ├── error_analysis.py        # DONE: breakdowns, SHAP and charts
 │   └── gee_cost_check.py        # DONE: Earth Engine cost benchmark
 ├── src/
 │   ├── config.py                # DONE: reads experiment.yaml
@@ -270,8 +271,8 @@ ReservoirWatch/
 │   │   ├── baselines.py         # DONE: B0a-B0c
 │   │   └── ablation.py          # DONE: M1-M4 settings, weights, training
 │   └── evaluation/
-│       ├── metrics.py           # DONE: errors, skill score, clustered bootstrap
-│       └── error_analysis.py    # Breakdowns and SHAP
+│       └── metrics.py           # DONE: errors, skill score, clustered bootstrap
+├── results/                     # DONE: final tables and charts
 ├── notebooks/
 │   ├── 01_eda_growl.ipynb
 │   └── 02_results_viz.ipynb
@@ -283,7 +284,8 @@ ReservoirWatch/
     ├── test_leakage.py          # DONE: leakage tests
     ├── test_satellite_features.py  # DONE: blank satellite values
     ├── test_ablation.py         # DONE: scoring and training tests
-    └── test_final_test.py       # DONE: safeguards of the final test
+    ├── test_final_test.py       # DONE: safeguards of the final test
+    └── test_error_analysis.py   # DONE: breakdown tests
 ```
 
 Raw data, including the 300 MB GROWL archive, stays out of version control.
@@ -319,13 +321,13 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 ### Week 3: Ablation
 * [x] Tune on 2023, then fix the reference method (M2) and all settings, in `configs/final_models.json`.
 * [x] Rehearse the final test on 2023 with `final_test.py`.
-* [ ] Run M1–M4 once on the temporal test set, then on the new-reservoir split.
-* [ ] Compute skill scores and confidence intervals.
+* [x] Run M1–M4 once on the temporal test set, then on the new-reservoir split.
+* [x] Compute skill scores and confidence intervals. **Result:** M4 against M2 at 90 days, median skill 0.099 (0.027 to 0.151), so satellite data helps by the rule in Section 5. Details are in README.md.
 
 ### Week 4: Analysis and packaging
-* [ ] Break errors down by dam purpose, cloud cover, shoreline slope and gap length.
-* [ ] Compare SHAP importance for M2 and M4.
-* [ ] Write the README, led by one chart of error against gap length with confidence intervals.
+* [x] Break errors down by dam purpose, cloud cover, shoreline slope and gap length with `error_analysis.py`. Slope is measured as the change in water area per metre of level.
+* [x] Compare SHAP importance for M2 and M4.
+* [x] Write the README, led by one chart of error against gap length with confidence intervals.
 * [ ] Deploy a small dashboard: pick a reservoir, simulate an outage, compare M2, M4 and the baseline.
 
 **If time runs short,** cut the dashboard before cutting confidence intervals or leakage tests. Start stretch work only when the core is finished.

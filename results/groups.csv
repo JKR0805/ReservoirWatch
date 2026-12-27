@@ -1,0 +1,27 @@
+factor,group,reservoirs,median_skill,low,high,improved
+"Link between water area and level, r",Low (0.047 to 0.65),20,0.008,-0.1034,0.0797,0.5
+"Link between water area and level, r",Middle (0.75 to 0.94),20,0.1562,0.0961,0.2194,0.85
+"Link between water area and level, r",High (0.94 to 0.99),20,0.1515,0.0012,0.2535,0.75
+"Area change per metre of level, %",Low (-0.64 to 2.2),20,0.0343,-0.0164,0.132,0.6
+"Area change per metre of level, %",Middle (2.3 to 5.1),20,0.1148,0.003,0.2181,0.8
+"Area change per metre of level, %",High (5.1 to 25),20,0.1077,-0.0017,0.2461,0.7
+Clear optical images per month,Low (1 to 2.5),20,0.0483,-0.0867,0.1562,0.6
+Clear optical images per month,Middle (2.6 to 3.7),20,0.1092,-0.0618,0.2146,0.6
+Clear optical images per month,High (3.8 to 8),20,0.1133,0.0582,0.2535,0.9
+"Surface area, km2",Low (1.3 to 4),20,0.0534,-0.032,0.2535,0.65
+"Surface area, km2",Middle (4.7 to 19),20,0.1024,-0.0007,0.2461,0.7
+"Surface area, km2",High (22 to 93),20,0.1161,0.0343,0.1623,0.75
+Climate,cold,14,0.0563,-0.0007,0.1087,0.7143
+Climate,dry,14,0.1525,0.0453,0.3033,0.8571
+Climate,temperate,23,0.0609,-0.0618,0.1615,0.5652
+Climate,tropical,9,0.1166,-0.1414,0.2966,0.7778
+Dam purpose,Flood control,9,0.0915,-0.0007,0.2609,0.7778
+Dam purpose,Hydroelectricity,9,0.0582,-0.1414,0.2565,0.6667
+Dam purpose,Irrigation,12,0.1182,0.029,0.1894,0.75
+Dam purpose,Other or unknown,11,0.0961,-0.2109,0.2535,0.7273
+Dam purpose,Recreation,9,0.0797,-0.1034,0.3406,0.6667
+Dam purpose,Water supply,10,0.0319,-0.0943,0.2495,0.6
+Country,Australia,6,-0.1425,,,0.0
+Country,India,1,0.2966,,,1.0
+Country,Mexico,19,0.1166,0.0582,0.2461,0.8421
+Country,USA,34,0.1001,0.0262,0.1538,0.7353

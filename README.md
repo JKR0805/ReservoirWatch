@@ -1,0 +1,105 @@
+# ReservoirWatch
+
+**When a reservoir's water-level gauge goes silent for months, does satellite imagery help fill the gap?**
+
+Yes, for long outages. On 60 reservoirs and a held-out test period (January 2024 to August 2025), adding Sentinel-1 and Sentinel-2 water area to a model that already had gauge and weather data cut the typical reservoir's error by **10% for 90-day outages** (95% interval 3% to 15%) and **17% for 180-day outages** (11% to 26%). For 30-day outages it added nothing.
+
+![Error by outage length, and what satellite data adds](results/figures/error_by_gap_length.png)
+
+## Results
+
+Median error per reservoir, in standard deviations of its water level. Lower is better.
+
+| Method | 30 days | 90 days | 180 days |
+| :--- | ---: | ---: | ---: |
+| Last value held | 0.388 | 0.696 | 1.014 |
+| Linear interpolation | 0.167 | 0.356 | 0.595 |
+| Seasonal curve, fitted to both ends | 0.163 | 0.365 | 0.471 |
+| M1: gauge only | 0.161 | 0.323 | 0.398 |
+| M2: gauge + weather | **0.123** | 0.271 | 0.344 |
+| M3: gauge + satellite | 0.141 | 0.232 | 0.268 |
+| M4: gauge + weather + satellite | 0.127 | **0.214** | **0.251** |
+
+Error reduction of M4 against M2, compared reservoir by reservoir (median and 95% interval):
+
+| Outage | Reservoirs seen in training | River basins never seen in training |
+| :--- | :--- | :--- |
+| 30 days | 0% (−8% to 3%) | 0% (−6% to 3%) |
+| **90 days (headline)** | **10% (3% to 15%)** | 7% (−1% to 13%) |
+| 180 days | 17% (11% to 26%) | 15% (8% to 24%) |
+
+The headline comparison, the reference method and the rule for calling it a success were [committed](https://github.com/JKR0805/ReservoirWatch/commit/c9e4a72) before the models were scored on the test period. In unseen basins, the 90-day result is inconclusive because its interval includes zero.
+
+## Where it helps, and where it doesn't
+
+These breakdowns were made after the test, so treat them as exploratory.
+
+**It mainly prevents large misses.** At 90 days, M4 beats M2 in only 49% of single outages. The gain comes from the hard ones, where the level strayed far from a straight line:
+
+| 90-day outages, by the error of linear interpolation | M4 better than M2 | Mean error, M2 | Mean error, M4 |
+| :--- | ---: | ---: | ---: |
+| Easiest third | 36% | 0.071 | 0.077 |
+| Middle third | 39% | 0.161 | 0.175 |
+| Hardest third | 71% | 0.653 | 0.571 |
+
+**It needs water area that follows the level.** In the third of reservoirs where the two were least correlated in 2017–2022, the median gain was 1%. In the other two thirds it was about 15%.
+
+![Gain against the link between water area and level](results/figures/skill_by_link.png)
+
+**It can hurt.** Error rose at 18 of 60 reservoirs for 90-day outages, by up to 48% (Lemon Reservoir, where radar water area does not follow the gauge). Six of the ten largest percentage losses were at reservoirs where M2 was already within about 0.1 standard deviations, so the absolute change was small. None of the six Australian reservoirs improved.
+
+More breakdowns, including climate, dam purpose and SHAP values, are in [results/](results/).
+
+## How it works
+
+1. **Simulate outages.** Hide 30, 90 or 180 days of a working gauge, then reconstruct them from readings on both sides plus whatever other data the model may see. This is filling in a record afterwards, not real-time forecasting.
+2. **Measure water area.** Google Earth Engine extracts water area from every usable Sentinel-1 radar and Sentinel-2 optical pass, plus basin rainfall, temperature and evaporation. The cleaning steps never use gauge data.
+3. **Compare like with like.** Four LightGBM models differ only in their inputs. Each tried the same number of settings and was tuned on 2023.
+4. **Test once.** Train on 2017–2022, tune on 2023, test on 2024–2025.
+
+**Guarding against leakage**
+- The hidden readings are blanked before any feature is computed. Tests check that changing them changes no feature.
+- For a training outage, that reservoir's average, seasonal curve and water-area link are learned without the outage's own years.
+- Confidence intervals resample whole river basins, because nearby reservoirs share weather.
+- The final test script refuses to run unless the retrained models reproduce their 2023 rehearsal.
+
+## Limitations
+
+- **Not a global sample:** 34 of the 60 reservoirs are in the USA, 19 in Mexico, 6 in Australia and 1 in India. All are between 1 and 100 km².
+- **Selected gauges:** only gauges with good coverage through 2025 qualified, so real outages may happen at harder sites.
+- **Simple baselines were seen early:** an initial audit scored the simple baselines, but no trained model, on 2024–2025 while the study was being designed.
+- **No forced match at the ends:** reconstructions can jump where the gauge resumes.
+- **Radar changed over time:** Sentinel-1B failed in December 2021, so there are fewer radar passes in the test period than in most training years.
+
+## Reproduce it
+
+Needs a [Google Earth Engine](https://earthengine.google.com/) project (the extraction used about 750 EECU-hours) and `GROWL_Timeseries.zip` from [GROWL v1.0](https://doi.org/10.6084/m9.figshare.31225405). Put the zip in `data/`. The repository includes my export record, `data/pilot_export.json`; delete it first, or the export script will treat the work as done.
+
+```bash
+pip install -r requirements.txt
+python -m pytest tests
+
+# Extract water area and climate, then download the two Google Drive folders into data/
+python scripts/export_pilot.py test --project YOUR_CLOUD_PROJECT
+python scripts/export_pilot.py rest --project YOUR_CLOUD_PROJECT
+python scripts/export_pilot.py cohort --project YOUR_CLOUD_PROJECT
+
+# Features, then the 2023 rehearsal
+python scripts/make_features.py
+python scripts/final_test.py predict
+python scripts/final_test.py report
+
+# The final test and its analysis
+python scripts/make_features.py --open-test
+python scripts/final_test.py predict --period test
+python scripts/final_test.py report --period test
+python scripts/error_analysis.py
+```
+
+The chosen model settings are in [configs/final_models.json](configs/final_models.json). To repeat the tuning, use `scripts/train_ablation.py`. The full design, with the reasoning behind each choice, is in [PLAN.md](PLAN.md).
+
+## Data
+
+- **Water levels:** Zhang et al. (2026), *A global dataset of reservoir in-situ water levels for hydrological and remote sensing applications*, [figshare](https://doi.org/10.6084/m9.figshare.31225405). Only observed values are used, and the raw data is not redistributed here.
+- **Satellite and climate:** Copernicus Sentinel-1 and Sentinel-2, ERA5-Land and CHIRPS, through Google Earth Engine.
+- **Reservoir outlines and basins:** HydroLAKES and HydroSHEDS.

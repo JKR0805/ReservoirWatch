@@ -1,0 +1,13 @@
+gap_length,difficulty,outages,share_better_with_satellite,mean_rmse_M2,mean_rmse_M4
+30,All,1061,0.3893,0.1636,0.174
+90,All,332,0.488,0.2958,0.2749
+180,All,154,0.6753,0.4026,0.3252
+30,Easiest third,353,0.2606,0.0229,0.0372
+30,Middle third,354,0.3757,0.0637,0.0807
+30,Hardest third,354,0.5311,0.4038,0.4036
+90,Easiest third,110,0.3636,0.0709,0.077
+90,Middle third,111,0.3874,0.1613,0.1746
+90,Hardest third,111,0.7117,0.6531,0.5713
+180,Easiest third,51,0.5098,0.1607,0.1438
+180,Middle third,51,0.7255,0.3337,0.2769
+180,Hardest third,52,0.7885,0.7074,0.5503

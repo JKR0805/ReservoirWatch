@@ -119,7 +119,7 @@ def test_gauge_data_after_2023_is_read_only_for_the_test(splits, last, monkeypat
     area = pd.Series(rng.normal(10, 1, len(days)), index=days)[::10]
     monkeypatch.setattr(make_features, "load_level", load_level)
     monkeypatch.setattr(
-        make_features, "load_reservoir", lambda _: ({"optical": area, "radar": area}, weather)
+        make_features, "load_reservoir", lambda *_: ({"optical": area, "radar": area}, weather)
     )
     info = {"res_id": 7, "area_km2": 5.0, "climate": "dry", "purpose": "Irrigation"}
     rows = make_features.build_reservoir(info, splits)

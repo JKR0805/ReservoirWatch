@@ -30,9 +30,9 @@ OUTPUT_DIR = ROOT / "data" / "features"
 BASELINES = ["persistence", "linear", "seasonal"]
 
 
-def build_reservoir(info, splits=("train", "validate")):
+def build_reservoir(info, splits=("train", "validate"), check_radar=True):
     level = load_level(info["res_id"], last_day=CONFIG["periods"][splits[-1]][1])
-    builder = ReservoirFeatures(level, *load_reservoir(info["res_id"]), info)
+    builder = ReservoirFeatures(level, *load_reservoir(info["res_id"], check_radar), info)
     parts = []
     for number, gap in enumerate(make_gaps(level, info["res_id"], splits).itertuples()):
         rows = builder.build(gap)

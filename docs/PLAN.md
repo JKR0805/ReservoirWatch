@@ -226,6 +226,15 @@ On all 60 reservoirs in 2023, linear interpolation had a lower median error than
 * **Also report:** M4 against M2, which isolates the satellite contribution; 180 and 30 days; the new-reservoir split; RMSE and MAE in $\sigma$ and metres; NSE and KGE; and the share of reservoirs that improve.
 * Subgroup results are exploratory unless the subgroup was named before testing.
 
+### Sensor comparison (after the final test)
+Does radar add anything beyond optical data, and the other way round? This was planned after the final test, when the 2024–2025 results of M1–M4 were known, so it is **exploratory** and changes no headline. The comparisons were fixed before either new model was scored on that period.
+
+* **Models:** M4_radar is M4 without optical data, and M4_optical is M4 without radar. Both get the same search on 2023, seeds, splits and rehearsal check as M1–M4, in `scripts/sensor_comparison.py`. M2 and M4 are not retrained.
+* **Radar cleaning:** M4's cleaning drops radar orbits that disagree with optical data, which changes 8 of the 60 reservoirs. M4_radar skips that step.
+* **Comparisons:** M4 against each single-sensor model, and each single-sensor model against M2. The first shows what the missing sensor adds. For optical data, that includes its part in cleaning the radar.
+* **Reading the results:** same skill score and interval as above, with 90 days first. If the interval includes zero, the result is inconclusive, not proof that a sensor adds nothing.
+* **Result:** at 90 days on the temporal split, M4 against M4_radar has a median skill of 0.042 (0.004 to 0.074), so optical data improved on radar alone. M4 against M4_optical is 0.023 (−0.038 to 0.066), so radar's extra value is inconclusive. In 2023 it was the other way round at 90 days, so which sensor matters more there is not settled. Details are in README.md.
+
 ### Stretch: separate SWOT study
 SWOT cannot be part of the main ablation. Its science orbit began in August 2023, after the 2017–2022 training period, so the models could never learn from it.
 
@@ -254,6 +263,7 @@ ReservoirWatch/
 │   ├── make_features.py         # DONE: builds training and validation features
 │   ├── train_ablation.py        # DONE: tunes M1-M4 on 2023
 │   ├── final_test.py            # DONE: final test, rehearsed on 2023
+│   ├── sensor_comparison.py     # DONE: radar against optical, after the final test
 │   ├── error_analysis.py        # DONE: breakdowns, SHAP and charts
 │   ├── export_dashboard.py      # DONE: data for the web page
 │   └── gee_cost_check.py        # DONE: Earth Engine cost benchmark
@@ -285,6 +295,7 @@ ReservoirWatch/
     ├── test_satellite_features.py  # DONE: blank satellite values
     ├── test_ablation.py         # DONE: scoring and training tests
     ├── test_final_test.py       # DONE: safeguards of the final test
+    ├── test_sensor_comparison.py   # DONE: sensor models and radar-only features
     ├── test_error_analysis.py   # DONE: breakdown tests
     └── test_export_dashboard.py # DONE: page data matches the results
 ```
@@ -328,6 +339,7 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 ### Week 4: Analysis and packaging
 * [x] Break errors down by dam purpose, cloud cover, shoreline slope and gap length with `error_analysis.py`. Slope is measured as the change in water area per metre of level.
 * [x] Compare SHAP importance for M2 and M4.
+* [x] Compare radar and optical data with `sensor_comparison.py`, after the final test.
 * [x] Write the README, led by one chart of error against gap length with confidence intervals.
 * [x] Build a small dashboard in `docs/`: pick a reservoir and an outage, compare M2, M4 and linear interpolation. It is a static page of saved predictions, so it needs no server.
 * [x] Publish it with GitHub Pages: https://jkr0805.github.io/ReservoirWatch/

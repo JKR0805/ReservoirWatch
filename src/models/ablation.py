@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import CONFIG
-from src.features.build_features import CLIMATES, MODELS, PURPOSES
+from src.features.build_features import CLIMATES, MODELS, PURPOSES, SENSOR_MODELS
 from src.evaluation.metrics import tuning_score
 
 TUNING = CONFIG["tuning"]
@@ -63,7 +63,8 @@ def sample_settings():
 
 
 def feature_names(model, keep_change_after=TUNING["keep_change_after"]):
-    return [name for name in MODELS[model] if keep_change_after or name not in CHANGE_AFTER]
+    names = (MODELS | SENSOR_MODELS)[model]
+    return [name for name in names if keep_change_after or name not in CHANGE_AFTER]
 
 
 def fit(rows, features, settings, trees, seed, threads):

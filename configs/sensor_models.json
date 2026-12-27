@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "M4_optical": {
+      "base": "linear",
+      "objective": "huber",
+      "num_leaves": 127,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 1.0,
+      "lambda_l2": 10,
+      "trees": 1000
+    },
+    "M4_radar": {
+      "base": "seasonal",
+      "objective": "huber",
+      "num_leaves": 127,
+      "min_data_in_leaf": 100,
+      "feature_fraction": 0.8,
+      "lambda_l2": 100,
+      "trees": 900
+    }
+  }
+}

@@ -50,6 +50,11 @@ MODELS = {
     "M3": GAUGE + SATELLITE,
     "M4": GAUGE + CLIMATE + SATELLITE,
 }
+# M4 with one sensor taken out. Kept apart from MODELS because they came after the final test.
+SENSOR_MODELS = {
+    f"M4_{sensor}": GAUGE + CLIMATE + [n for n in SATELLITE if n.startswith(sensor)]
+    for sensor in SENSORS
+}
 
 
 def history_mask(days, skip_years=()):

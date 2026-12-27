@@ -62,10 +62,13 @@ def frozen_days(temperature):
     return temperature.dropna().rolling("30D").mean() < FREEZING_K
 
 
-def load_reservoir(res_id):
-    """Water area per sensor and daily climate. Radar passes in freezing weather are dropped."""
+def load_reservoir(res_id, check_radar=True):
+    """Water area per sensor and daily climate. Radar passes in freezing weather are dropped.
+
+    With check_radar=False the radar cleaning never sees optical data.
+    """
     sentinel2 = load_export("sentinel2", res_id)
     climate = daily_climate(load_export("climate", res_id))
-    radar = radar_area(load_export("sentinel1", res_id), sentinel2)
+    radar = radar_area(load_export("sentinel1", res_id), sentinel2 if check_radar else None)
     frozen = frozen_days(climate["temperature"]).reindex(radar.index, fill_value=False)
     return {"optical": optical_area(sentinel2), "radar": radar[~frozen]}, climate

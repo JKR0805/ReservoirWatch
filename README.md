@@ -54,12 +54,31 @@ These breakdowns were made after the test, so treat them as exploratory.
 
 More breakdowns, including climate, dam purpose and SHAP values, are in [results/](results/).
 
+## Radar or optical?
+
+I ran this comparison after the final test, so it is exploratory too. Two more models each leave one sensor out of M4. They were tuned on 2023 the same way as M1–M4, and the comparisons were fixed before either was scored on 2024–2025.
+
+Error reduction, compared reservoir by reservoir (median and 95% interval):
+
+| Comparison | 90 days | 180 days |
+| :--- | :--- | :--- |
+| Adding optical to gauge + weather | 6% (1% to 11%) | 16% (11% to 23%) |
+| Adding radar to gauge + weather | 0% (−3% to 10%) | 10% (−1% to 16%) |
+| Adding optical when radar is already there | 4% (0.4% to 7%) | 12% (4% to 17%) |
+| Adding radar when optical is already there | 2% (−4% to 7%) | 2% (−0.5% to 11%) |
+
+**In 2024–2025, optical data improved on radar alone. Radar's extra value beyond optical was inconclusive.** Part of optical's gain comes from its role in M4's radar cleaning, where it is used to discard unreliable orbits. At 30 days neither sensor showed a gain.
+
+**Which sensor matters more at 90 days is not settled.** In 2023, the year used for tuning, it was the other way round: radar improved on optical alone by 3% (0.1% to 8.5%), and optical's gain over radar alone was inconclusive.
+
+In unseen river basins the 2024–2025 pattern held. Optical improved on radar alone by 3% (0.2% to 8%) at 90 days and 10% (1% to 17%) at 180 days, and radar's extra value was inconclusive. All results are in [results/sensor_comparison.csv](results/sensor_comparison.csv).
+
 ## How it works
 
 1. **Simulate outages.** Hide 30, 90 or 180 days of a working gauge, then reconstruct them from readings on both sides plus whatever other data the model may see. This is filling in a record afterwards, not real-time forecasting.
 2. **Measure water area.** Google Earth Engine extracts water area from every usable Sentinel-1 radar and Sentinel-2 optical pass, plus basin rainfall, temperature and evaporation. The cleaning steps never use gauge data.
 3. **Compare like with like.** Four LightGBM models differ only in their inputs. Each tried the same number of settings and was tuned on 2023.
-4. **Test once.** Train on 2017–2022, tune on 2023, test on 2024–2025.
+4. **Test once.** Train on 2017–2022, tune on 2023, test on 2024–2025. The later radar and optical comparison reused the same test period.
 
 **Guarding against leakage**
 - The hidden readings are blanked before any feature is computed. Tests check that changing them changes no feature.
@@ -98,6 +117,13 @@ python scripts/make_features.py --open-test
 python scripts/final_test.py predict --period test
 python scripts/final_test.py report --period test
 python scripts/error_analysis.py
+
+# Radar against optical, after the final test. Delete configs/sensor_models.json to tune again
+python scripts/sensor_comparison.py features
+python scripts/sensor_comparison.py predict
+python scripts/sensor_comparison.py features --period test
+python scripts/sensor_comparison.py predict --period test
+python scripts/sensor_comparison.py report --period test
 
 # The web page's data, then a local preview at http://localhost:8000
 python scripts/export_dashboard.py

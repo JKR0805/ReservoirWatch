@@ -4,6 +4,8 @@
 
 Yes, for long outages. On 60 reservoirs and a held-out test period (January 2024 to August 2025), adding Sentinel-1 and Sentinel-2 water area to a model that already had gauge and weather data cut the typical reservoir's error by **10% for 90-day outages** (95% interval 3% to 15%) and **17% for 180-day outages** (11% to 26%). For 30-day outages it added nothing.
 
+**[Try it yourself](https://jkr0805.github.io/ReservoirWatch/):** pick a reservoir and an outage, compare the guesses, then reveal what the gauge recorded.
+
 ![Error by outage length, and what satellite data adds](results/figures/error_by_gap_length.png)
 
 ## Results
@@ -94,12 +96,16 @@ python scripts/make_features.py --open-test
 python scripts/final_test.py predict --period test
 python scripts/final_test.py report --period test
 python scripts/error_analysis.py
+
+# The web page's data, then a local preview at http://localhost:8000
+python scripts/export_dashboard.py
+python -m http.server --directory docs
 ```
 
 The chosen model settings are in [configs/final_models.json](configs/final_models.json). To repeat the tuning, use `scripts/train_ablation.py`. The full design, with the reasoning behind each choice, is in [PLAN.md](PLAN.md).
 
 ## Data
 
-- **Water levels:** Zhang et al. (2026), *A global dataset of reservoir in-situ water levels for hydrological and remote sensing applications*, [figshare](https://doi.org/10.6084/m9.figshare.31225405). Only observed values are used, and the raw data is not redistributed here.
+- **Water levels:** Zhang et al. (2026), *A global dataset of reservoir in-situ water levels for hydrological and remote sensing applications*, [figshare](https://doi.org/10.6084/m9.figshare.31225405). Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only observed values are used. The full dataset is not included here; `docs/data/` holds rounded test-period levels for the 60 reservoirs.
 - **Satellite and climate:** Copernicus Sentinel-1 and Sentinel-2, ERA5-Land and CHIRPS, through Google Earth Engine.
 - **Reservoir outlines and basins:** HydroLAKES and HydroSHEDS.

@@ -256,6 +256,7 @@ ReservoirWatch/
 │   ├── train_ablation.py        # DONE: tunes M1-M4 on 2023
 │   ├── final_test.py            # DONE: final test, rehearsed on 2023
 │   ├── error_analysis.py        # DONE: breakdowns, SHAP and charts
+│   ├── export_dashboard.py      # DONE: data for the web page
 │   └── gee_cost_check.py        # DONE: Earth Engine cost benchmark
 ├── src/
 │   ├── config.py                # DONE: reads experiment.yaml
@@ -276,8 +277,7 @@ ReservoirWatch/
 ├── notebooks/
 │   ├── 01_eda_growl.ipynb
 │   └── 02_results_viz.ipynb
-├── app/
-│   └── dashboard.py             # Streamlit reservoir viewer
+├── docs/                        # DONE: web page, served by GitHub Pages
 └── tests/
     ├── test_gee_extract.py      # DONE: radar cleanup tests
     ├── test_select_cohort.py    # DONE: cohort selection tests
@@ -285,7 +285,8 @@ ReservoirWatch/
     ├── test_satellite_features.py  # DONE: blank satellite values
     ├── test_ablation.py         # DONE: scoring and training tests
     ├── test_final_test.py       # DONE: safeguards of the final test
-    └── test_error_analysis.py   # DONE: breakdown tests
+    ├── test_error_analysis.py   # DONE: breakdown tests
+    └── test_export_dashboard.py # DONE: page data matches the results
 ```
 
 Raw data, including the 300 MB GROWL archive, stays out of version control.
@@ -328,7 +329,8 @@ Raw data, including the 300 MB GROWL archive, stays out of version control.
 * [x] Break errors down by dam purpose, cloud cover, shoreline slope and gap length with `error_analysis.py`. Slope is measured as the change in water area per metre of level.
 * [x] Compare SHAP importance for M2 and M4.
 * [x] Write the README, led by one chart of error against gap length with confidence intervals.
-* [ ] Deploy a small dashboard: pick a reservoir, simulate an outage, compare M2, M4 and the baseline.
+* [x] Build a small dashboard in `docs/`: pick a reservoir and an outage, compare M2, M4 and linear interpolation. It is a static page of saved predictions, so it needs no server.
+* [ ] Publish it with GitHub Pages.
 
 **If time runs short,** cut the dashboard before cutting confidence intervals or leakage tests. Start stretch work only when the core is finished.
 

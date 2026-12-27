@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReservoirWatch: filling silent reservoir gauges from space</title>
+<meta name="description" content="Hide a reservoir's water-level gauge for months, then see how well satellite, weather and gauge data can fill the gap.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Cpath d='M2 0h12v4H2zM2 8h7v4H2z' fill='%23142a35'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap intro">
+  <h1>The gauge goes silent. What did the water do?</h1>
+  <p>Pick a reservoir and an outage. Three methods guess the hidden water level, one of them with help from radar and optical satellites. Then reveal what the gauge really recorded.</p>
+</header>
+
+<main class="wrap">
+  <form class="controls" id="controls">
+    <label class="field grow">Reservoir <select id="reservoir"></select></label>
+    <fieldset class="field">
+      <legend>Outage length</legend>
+      <div class="segments" id="lengths">
+        <label><input type="radio" name="length" value="30"><span>30 days</span></label>
+        <label><input type="radio" name="length" value="90" checked><span>90 days</span></label>
+        <label><input type="radio" name="length" value="180"><span>180 days</span></label>
+      </div>
+    </fieldset>
+    <label class="field">Outage starts <select id="outage"></select></label>
+  </form>
+
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="panel-head">
+      <div>
+        <h2 id="chart-title">Water level</h2>
+        <p id="chart-note" class="quiet"></p>
+      </div>
+      <button type="button" id="reveal" aria-pressed="false">Reveal the gauge</button>
+    </div>
+    <ul class="legend" id="legend"></ul>
+    <div class="plot" id="level-plot"></div>
+    <h3>Water area seen from space</h3>
+    <ul class="legend">
+      <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="var(--optical)"/></svg>Optical, clear days only</li>
+      <li><svg width="12" height="12" aria-hidden="true"><path d="M6 1l5 5-5 5-5-5z" fill="var(--radar)"/></svg>Radar</li>
+    </ul>
+    <div class="plot" id="area-plot"></div>
+    <div id="result" class="result" aria-live="polite"></div>
+    <details>
+      <summary>Show the daily values</summary>
+      <div class="scroll"><table id="values"></table></div>
+    </details>
+  </section>
+
+  <section class="all" aria-labelledby="all-title">
+    <h2 id="all-title">It helps at most reservoirs, not all</h2>
+    <p id="all-note"></p>
+    <div class="plot" id="gain-plot"></div>
+    <p class="quiet" id="gain-name" aria-live="polite"></p>
+  </section>
+
+  <section class="about">
+    <div>
+      <h2>What the study found</h2>
+      <table class="findings">
+        <caption>Error cut by adding satellite data to gauge and weather data. Median of 60 reservoirs, with 95% interval.</caption>
+        <tbody>
+          <tr><th scope="row">30-day outages</th><td>0%</td><td class="quiet">−8% to 3%</td></tr>
+          <tr><th scope="row">90-day outages</th><td>10%</td><td class="quiet">3% to 15%</td></tr>
+          <tr><th scope="row">180-day outages</th><td>17%</td><td class="quiet">11% to 26%</td></tr>
+        </tbody>
+      </table>
+      <p>The gain comes mostly from hard outages, where the level strays far from a straight line. Easy ones are often filled better without satellite data.</p>
+    </div>
+    <div>
+      <h2>How the test worked</h2>
+      <p>The models learned from 2017 to 2022 and were tuned on 2023. Everything on this page comes from January 2024 to August 2025, which they were scored on once. No model could see readings inside an outage.</p>
+      <p>These are saved predictions from that test, for outages whose dates were fixed in advance. The page opens on an example where satellite data clearly helped; the bars above show how often it did not. The reservoirs are in the USA, Mexico, Australia and India.</p>
+      <p><a href="https://github.com/JKR0805/ReservoirWatch">Read the method, code and limitations on GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap quiet">
+  <p>Water levels: <a href="https://doi.org/10.6084/m9.figshare.31225405">GROWL v1.0</a> by Zhang et al. (2026), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut to the test period and rounded. Water area is derived from Copernicus Sentinel-1 and Sentinel-2 data, 2024 to 2025.</p>
+</footer>
+<div id="tip" class="tip" hidden></div>
+<noscript><p class="wrap">This page needs JavaScript to draw its charts. The results are also in the GitHub README.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
